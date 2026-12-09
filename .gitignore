@@ -1,0 +1,17 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Variables privadas
+.env
+
+# Archivos temporales
+*.log
+.DS_Store
+
+# Archivos generados
+ resultados/vectores/

@@ -1,0 +1,786 @@
+[
+    {
+        "id": "1342",
+        "titulo": "Pride and Prejudice by Jane Austen (150171)",
+        "url": "https://www.gutenberg.org/ebooks/1342",
+        "autor": "Austen, Jane, 1775-1817",
+        "portada": "/static/portadas/1342.jpg",
+        "archivo": "1342.txt"
+    },
+    {
+        "id": "84",
+        "titulo": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley (137776)",
+        "url": "https://www.gutenberg.org/ebooks/84",
+        "autor": "Shelley, Mary Wollstonecraft, 1797-1851",
+        "portada": "/static/portadas/84.jpg",
+        "archivo": "84.txt"
+    },
+    {
+        "id": "2701",
+        "titulo": "Moby Dick; Or, The Whale by Herman Melville (111369)",
+        "url": "https://www.gutenberg.org/ebooks/2701",
+        "autor": "Melville, Herman, 1819-1891",
+        "portada": "/static/portadas/2701.jpg",
+        "archivo": "2701.txt"
+    },
+    {
+        "id": "11",
+        "titulo": "Alice's Adventures in Wonderland by Lewis Carroll (103863)",
+        "url": "https://www.gutenberg.org/ebooks/11",
+        "autor": "Carroll, Lewis, 1832-1898",
+        "portada": "/static/portadas/11.jpg",
+        "archivo": "11.txt"
+    },
+    {
+        "id": "1661",
+        "titulo": "The Adventures of Sherlock Holmes by Arthur Conan Doyle (71097)",
+        "url": "https://www.gutenberg.org/ebooks/1661",
+        "autor": "Doyle, Arthur Conan, 1859-1930",
+        "portada": "/static/portadas/1661.jpg",
+        "archivo": "1661.txt"
+    },
+    {
+        "id": "345",
+        "titulo": "Dracula by Bram Stoker (60569)",
+        "url": "https://www.gutenberg.org/ebooks/345",
+        "autor": "Stoker, Bram, 1847-1912",
+        "portada": "/static/portadas/345.jpg",
+        "archivo": "345.txt"
+    },
+    {
+        "id": "100",
+        "titulo": "The Complete Works of William Shakespeare by William Shakespeare (49769)",
+        "url": "https://www.gutenberg.org/ebooks/100",
+        "autor": "Shakespeare, William, 1564-1616",
+        "portada": "/static/portadas/100.jpg",
+        "archivo": "100.txt"
+    },
+    {
+        "id": "98",
+        "titulo": "A Tale of Two Cities by Charles Dickens (48396)",
+        "url": "https://www.gutenberg.org/ebooks/98",
+        "autor": "Dickens, Charles, 1812-1870",
+        "portada": "/static/portadas/98.jpg",
+        "archivo": "98.txt"
+    },
+    {
+        "id": "1513",
+        "titulo": "Romeo and Juliet by William Shakespeare (47524)",
+        "url": "https://www.gutenberg.org/ebooks/1513",
+        "autor": "Shakespeare, William, 1564-1616",
+        "portada": "/static/portadas/1513.jpg",
+        "archivo": "1513.txt"
+    },
+    {
+        "id": "145",
+        "titulo": "Middlemarch by George Eliot (45949)",
+        "url": "https://www.gutenberg.org/ebooks/145",
+        "autor": "Eliot, George, 1819-1880",
+        "portada": "/static/portadas/145.jpg",
+        "archivo": "145.txt"
+    },
+    {
+        "id": "174",
+        "titulo": "The Picture of Dorian Gray by Oscar Wilde (44735)",
+        "url": "https://www.gutenberg.org/ebooks/174",
+        "autor": "Wilde, Oscar, 1854-1900",
+        "portada": "/static/portadas/174.jpg",
+        "archivo": "174.txt"
+    },
+    {
+        "id": "64317",
+        "titulo": "The Great Gatsby by F. Scott  Fitzgerald (43583)",
+        "url": "https://www.gutenberg.org/ebooks/64317",
+        "autor": "Fitzgerald, F. Scott (Francis Scott), 1896-1940",
+        "portada": "/static/portadas/64317.jpg",
+        "archivo": "64317.txt"
+    },
+    {
+        "id": "43",
+        "titulo": "The strange case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson (43022)",
+        "url": "https://www.gutenberg.org/ebooks/43",
+        "autor": "Stevenson, Robert Louis, 1850-1894",
+        "portada": "/static/portadas/43.jpg",
+        "archivo": "43.txt"
+    },
+    {
+        "id": "1260",
+        "titulo": "Jane Eyre: An Autobiography by Charlotte BrontÃ« (41732)",
+        "url": "https://www.gutenberg.org/ebooks/1260",
+        "autor": "Brontë, Charlotte, 1816-1855",
+        "portada": "/static/portadas/1260.jpg",
+        "archivo": "1260.txt"
+    },
+    {
+        "id": "1232",
+        "titulo": "The Prince by NiccolÃ² Machiavelli (41131)",
+        "url": "https://www.gutenberg.org/ebooks/1232",
+        "autor": "Machiavelli, Niccolò, 1469-1527",
+        "portada": "/static/portadas/1232.jpg",
+        "archivo": "1232.txt"
+    },
+    {
+        "id": "205",
+        "titulo": "Walden, and On The Duty Of Civil Disobedience by Henry David Thoreau (38769)",
+        "url": "https://www.gutenberg.org/ebooks/205",
+        "autor": "Thoreau, Henry David, 1817-1862",
+        "portada": "/static/portadas/205.jpg",
+        "archivo": "205.txt"
+    },
+    {
+        "id": "5200",
+        "titulo": "Metamorphosis by Franz Kafka (38604)",
+        "url": "https://www.gutenberg.org/ebooks/5200",
+        "autor": "Kafka, Franz, 1883-1924",
+        "portada": "/static/portadas/5200.jpg",
+        "archivo": "5200.txt"
+    },
+    {
+        "id": "2554",
+        "titulo": "Crime and Punishment by Fyodor Dostoyevsky (38204)",
+        "url": "https://www.gutenberg.org/ebooks/2554",
+        "autor": "Dostoyevsky, Fyodor, 1821-1881",
+        "portada": "/static/portadas/2554.jpg",
+        "archivo": "2554.txt"
+    },
+    {
+        "id": "2680",
+        "titulo": "Meditations by Emperor of Rome Marcus Aurelius (36074)",
+        "url": "https://www.gutenberg.org/ebooks/2680",
+        "autor": "Marcus Aurelius, Emperor of Rome, 121-180",
+        "portada": "/static/portadas/2680.jpg",
+        "archivo": "2680.txt"
+    },
+    {
+        "id": "1400",
+        "titulo": "Great Expectations by Charles Dickens (35676)",
+        "url": "https://www.gutenberg.org/ebooks/1400",
+        "autor": "Dickens, Charles, 1812-1870",
+        "portada": "/static/portadas/1400.jpg",
+        "archivo": "1400.txt"
+    },
+    {
+        "id": "2641",
+        "titulo": "A Room with a View by E. M.  Forster (35341)",
+        "url": "https://www.gutenberg.org/ebooks/2641",
+        "autor": "Forster, E. M. (Edward Morgan), 1879-1970",
+        "portada": "/static/portadas/2641.jpg",
+        "archivo": "2641.txt"
+    },
+    {
+        "id": "1184",
+        "titulo": "The Count of Monte Cristo by Alexandre Dumas and Auguste Maquet (35271)",
+        "url": "https://www.gutenberg.org/ebooks/1184",
+        "autor": "Dumas, Alexandre, 1802-1870",
+        "portada": "/static/portadas/1184.jpg",
+        "archivo": "1184.txt"
+    },
+    {
+        "id": "2600",
+        "titulo": "War and Peace by graf Leo Tolstoy (35239)",
+        "url": "https://www.gutenberg.org/ebooks/2600",
+        "autor": "Tolstoy, Leo, graf, 1828-1910",
+        "portada": "/static/portadas/2600.jpg",
+        "archivo": "2600.txt"
+    },
+    {
+        "id": "1952",
+        "titulo": "The Yellow Wallpaper by Charlotte Perkins Gilman (35105)",
+        "url": "https://www.gutenberg.org/ebooks/1952",
+        "autor": "Gilman, Charlotte Perkins, 1860-1935",
+        "portada": "/static/portadas/1952.jpg",
+        "archivo": "1952.txt"
+    },
+    {
+        "id": "37106",
+        "titulo": "Little Women; Or, Meg, Jo, Beth, and Amy by Louisa May Alcott (34183)",
+        "url": "https://www.gutenberg.org/ebooks/37106",
+        "autor": "Alcott, Louisa May, 1832-1888",
+        "portada": "/static/portadas/37106.jpg",
+        "archivo": "37106.txt"
+    },
+    {
+        "id": "41",
+        "titulo": "The Legend of Sleepy Hollow by Washington Irving (33783)",
+        "url": "https://www.gutenberg.org/ebooks/41",
+        "autor": "Irving, Washington, 1783-1859",
+        "portada": "/static/portadas/41.jpg",
+        "archivo": "41.txt"
+    },
+    {
+        "id": "46",
+        "titulo": "A Christmas Carol in Prose; Being a Ghost Story of Christmas by Charles Dickens (33159)",
+        "url": "https://www.gutenberg.org/ebooks/46",
+        "autor": "Dickens, Charles, 1812-1870",
+        "portada": "/static/portadas/46.jpg",
+        "archivo": "46.txt"
+    },
+    {
+        "id": "74",
+        "titulo": "The Adventures of Tom Sawyer, Complete by Mark Twain (33110)",
+        "url": "https://www.gutenberg.org/ebooks/74",
+        "autor": "Twain, Mark, 1835-1910",
+        "portada": "/static/portadas/74.jpg",
+        "archivo": "74.txt"
+    },
+    {
+        "id": "844",
+        "titulo": "The Importance of Being Earnest: A Trivial Comedy for Serious People by Oscar Wilde (31463)",
+        "url": "https://www.gutenberg.org/ebooks/844",
+        "autor": "Wilde, Oscar, 1854-1900",
+        "portada": "/static/portadas/844.jpg",
+        "archivo": "844.txt"
+    },
+    {
+        "id": "67979",
+        "titulo": "The Blue Castle: a novel by L. M.  Montgomery (31351)",
+        "url": "https://www.gutenberg.org/ebooks/67979",
+        "autor": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+        "portada": "/static/portadas/67979.jpg",
+        "archivo": "67979.txt"
+    },
+    {
+        "id": "1080",
+        "titulo": "A Modest Proposal by Jonathan Swift (31081)",
+        "url": "https://www.gutenberg.org/ebooks/1080",
+        "autor": "Swift, Jonathan, 1667-1745",
+        "portada": "/static/portadas/1080.jpg",
+        "archivo": "1080.txt"
+    },
+    {
+        "id": "768",
+        "titulo": "Wuthering Heights by Emily BrontÃ« (29811)",
+        "url": "https://www.gutenberg.org/ebooks/768",
+        "autor": "Brontë, Emily, 1818-1848",
+        "portada": "/static/portadas/768.jpg",
+        "archivo": "768.txt"
+    },
+    {
+        "id": "16389",
+        "titulo": "The Enchanted April by Elizabeth Von Arnim (29370)",
+        "url": "https://www.gutenberg.org/ebooks/16389",
+        "autor": "Von Arnim, Elizabeth, 1866-1941",
+        "portada": "/static/portadas/16389.jpg",
+        "archivo": "16389.txt"
+    },
+    {
+        "id": "1727",
+        "titulo": "The Odyssey by Homer (29233)",
+        "url": "https://www.gutenberg.org/ebooks/1727",
+        "autor": "Homer, 751? BCE-651? BCE",
+        "portada": "/static/portadas/1727.jpg",
+        "archivo": "1727.txt"
+    },
+    {
+        "id": "394",
+        "titulo": "Cranford by Elizabeth Cleghorn Gaskell (28831)",
+        "url": "https://www.gutenberg.org/ebooks/394",
+        "autor": "Gaskell, Elizabeth Cleghorn, 1810-1865",
+        "portada": "/static/portadas/394.jpg",
+        "archivo": "394.txt"
+    },
+    {
+        "id": "55",
+        "titulo": "The Wonderful Wizard of Oz by L. Frank  Baum (27489)",
+        "url": "https://www.gutenberg.org/ebooks/55",
+        "autor": "Baum, L. Frank (Lyman Frank), 1856-1919",
+        "portada": "/static/portadas/55.jpg",
+        "archivo": "55.txt"
+    },
+    {
+        "id": "3207",
+        "titulo": "Leviathan by Thomas Hobbes (27444)",
+        "url": "https://www.gutenberg.org/ebooks/3207",
+        "autor": "Hobbes, Thomas, 1588-1679",
+        "portada": "/static/portadas/3207.jpg",
+        "archivo": "3207.txt"
+    },
+    {
+        "id": "2160",
+        "titulo": "The Expedition of Humphry Clinker by T.  Smollett (27201)",
+        "url": "https://www.gutenberg.org/ebooks/2160",
+        "autor": "Smollett, T. (Tobias), 1721-1771",
+        "portada": "/static/portadas/2160.jpg",
+        "archivo": "2160.txt"
+    },
+    {
+        "id": "6593",
+        "titulo": "History of Tom Jones, a Foundling by Henry Fielding (27123)",
+        "url": "https://www.gutenberg.org/ebooks/6593",
+        "autor": "Fielding, Henry, 1707-1754",
+        "portada": "/static/portadas/6593.jpg",
+        "archivo": "6593.txt"
+    },
+    {
+        "id": "76",
+        "titulo": "Adventures of Huckleberry Finn by Mark Twain (27031)",
+        "url": "https://www.gutenberg.org/ebooks/76",
+        "autor": "Twain, Mark, 1835-1910",
+        "portada": "/static/portadas/76.jpg",
+        "archivo": "76.txt"
+    },
+    {
+        "id": "45",
+        "titulo": "Anne of Green Gables by L. M.  Montgomery (26808)",
+        "url": "https://www.gutenberg.org/ebooks/45",
+        "autor": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+        "portada": "/static/portadas/45.jpg",
+        "archivo": "45.txt"
+    },
+    {
+        "id": "45188",
+        "titulo": "The International Development of China by Yat-sen Sun (26781)",
+        "url": "https://www.gutenberg.org/ebooks/45188",
+        "autor": "Sun, Yat-sen, 1866-1925",
+        "portada": "/static/portadas/45188.jpg",
+        "archivo": "45188.txt"
+    },
+    {
+        "id": "6761",
+        "titulo": "The Adventures of Ferdinand Count Fathom â Complete by T.  Smollett (26687)",
+        "url": "https://www.gutenberg.org/ebooks/6761",
+        "autor": "Smollett, T. (Tobias), 1721-1771",
+        "portada": "/static/portadas/6761.jpg",
+        "archivo": "6761.txt"
+    },
+    {
+        "id": "2542",
+        "titulo": "A Doll's House : a play by Henrik Ibsen (26645)",
+        "url": "https://www.gutenberg.org/ebooks/2542",
+        "autor": "Ibsen, Henrik, 1828-1906",
+        "portada": "/static/portadas/2542.jpg",
+        "archivo": "2542.txt"
+    },
+    {
+        "id": "4300",
+        "titulo": "Ulysses by James Joyce (26570)",
+        "url": "https://www.gutenberg.org/ebooks/4300",
+        "autor": "Joyce, James, 1882-1941",
+        "portada": "/static/portadas/4300.jpg",
+        "archivo": "4300.txt"
+    },
+    {
+        "id": "25344",
+        "titulo": "The Scarlet Letter by Nathaniel Hawthorne (26390)",
+        "url": "https://www.gutenberg.org/ebooks/25344",
+        "autor": "Hawthorne, Nathaniel, 1804-1864",
+        "portada": "/static/portadas/25344.jpg",
+        "archivo": "25344.txt"
+    },
+    {
+        "id": "120",
+        "titulo": "Treasure Island by Robert Louis Stevenson (26222)",
+        "url": "https://www.gutenberg.org/ebooks/120",
+        "autor": "Stevenson, Robert Louis, 1850-1894",
+        "portada": "/static/portadas/120.jpg",
+        "archivo": "120.txt"
+    },
+    {
+        "id": "4085",
+        "titulo": "The Adventures of Roderick Random by T.  Smollett (26148)",
+        "url": "https://www.gutenberg.org/ebooks/4085",
+        "autor": "Smollett, T. (Tobias), 1721-1771",
+        "portada": "/static/portadas/4085.jpg",
+        "archivo": "4085.txt"
+    },
+    {
+        "id": "1259",
+        "titulo": "Twenty years after by Alexandre Dumas and Auguste Maquet (26000)",
+        "url": "https://www.gutenberg.org/ebooks/1259",
+        "autor": "Dumas, Alexandre, 1802-1870",
+        "portada": "/static/portadas/1259.jpg",
+        "archivo": "1259.txt"
+    },
+    {
+        "id": "35",
+        "titulo": "The Time Machine by H. G.  Wells (25893)",
+        "url": "https://www.gutenberg.org/ebooks/35",
+        "autor": "Wells, H. G. (Herbert George), 1866-1946",
+        "portada": "/static/portadas/35.jpg",
+        "archivo": "35.txt"
+    },
+    {
+        "id": "2591",
+        "titulo": "Grimms' Fairy Tales by Jacob Grimm and Wilhelm Grimm (25474)",
+        "url": "https://www.gutenberg.org/ebooks/2591",
+        "autor": "Grimm, Jacob, 1785-1863",
+        "portada": "/static/portadas/2591.jpg",
+        "archivo": "2591.txt"
+    },
+    {
+        "id": "23",
+        "titulo": "Narrative of the Life of Frederick Douglass, an American Slave by Frederick Douglass (24987)",
+        "url": "https://www.gutenberg.org/ebooks/23",
+        "autor": "Douglass, Frederick, 1818-1895",
+        "portada": "/static/portadas/23.jpg",
+        "archivo": "23.txt"
+    },
+    {
+        "id": "3296",
+        "titulo": "The Confessions of St. Augustine by Saint of Hippo Augustine (24838)",
+        "url": "https://www.gutenberg.org/ebooks/3296",
+        "autor": "Augustine, of Hippo, Saint, 354-430",
+        "portada": "/static/portadas/3296.jpg",
+        "archivo": "3296.txt"
+    },
+    {
+        "id": "5197",
+        "titulo": "My Life â Volume 1 by Richard Wagner (24597)",
+        "url": "https://www.gutenberg.org/ebooks/5197",
+        "autor": "Wagner, Richard, 1813-1883",
+        "portada": "/static/portadas/5197.jpg",
+        "archivo": "5197.txt"
+    },
+    {
+        "id": "28054",
+        "titulo": "The Brothers Karamazov by Fyodor Dostoyevsky (23702)",
+        "url": "https://www.gutenberg.org/ebooks/28054",
+        "autor": "Dostoyevsky, Fyodor, 1821-1881",
+        "portada": "/static/portadas/28054.jpg",
+        "archivo": "28054.txt"
+    },
+    {
+        "id": "10",
+        "titulo": "The King James Version of the Bible (23397)",
+        "url": "https://www.gutenberg.org/ebooks/10",
+        "autor": "Autor no disponible",
+        "portada": "/static/portadas/10.jpg",
+        "archivo": "10.txt"
+    },
+    {
+        "id": "1998",
+        "titulo": "Thus Spake Zarathustra: A Book for All and None by Friedrich Wilhelm Nietzsche (23259)",
+        "url": "https://www.gutenberg.org/ebooks/1998",
+        "autor": "Nietzsche, Friedrich Wilhelm, 1844-1900",
+        "portada": "/static/portadas/1998.jpg",
+        "archivo": "1998.txt"
+    },
+    {
+        "id": "37683",
+        "titulo": "Chambers's Twentieth Century Dictionary (part 1 of 4: A-D) (23241)",
+        "url": "https://www.gutenberg.org/ebooks/37683",
+        "autor": "Davidson, Thomas, 1856-1923",
+        "portada": "/static/portadas/37683.jpg",
+        "archivo": "37683.txt"
+    },
+    {
+        "id": "1497",
+        "titulo": "The Republic by Plato (22971)",
+        "url": "https://www.gutenberg.org/ebooks/1497",
+        "autor": "Plato, 428? BCE-348? BCE",
+        "portada": "/static/portadas/1497.jpg",
+        "archivo": "1497.txt"
+    },
+    {
+        "id": "219",
+        "titulo": "Heart of Darkness by Joseph Conrad (22953)",
+        "url": "https://www.gutenberg.org/ebooks/219",
+        "autor": "Conrad, Joseph, 1857-1924",
+        "portada": "/static/portadas/219.jpg",
+        "archivo": "219.txt"
+    },
+    {
+        "id": "16328",
+        "titulo": "Beowulf: An Anglo-Saxon Epic Poem (22773)",
+        "url": "https://www.gutenberg.org/ebooks/16328",
+        "autor": "Hall, J. Lesslie (John Lesslie), 1856-1928",
+        "portada": "/static/portadas/16328.jpg",
+        "archivo": "16328.txt"
+    },
+    {
+        "id": "158",
+        "titulo": "Emma by Jane Austen (21949)",
+        "url": "https://www.gutenberg.org/ebooks/158",
+        "autor": "Austen, Jane, 1775-1817",
+        "portada": "/static/portadas/158.jpg",
+        "archivo": "158.txt"
+    },
+    {
+        "id": "8492",
+        "titulo": "The King in Yellow by Robert W.  Chambers (21779)",
+        "url": "https://www.gutenberg.org/ebooks/8492",
+        "autor": "Chambers, Robert W. (Robert William), 1865-1933",
+        "portada": "/static/portadas/8492.jpg",
+        "archivo": "8492.txt"
+    },
+    {
+        "id": "514",
+        "titulo": "Little Women by Louisa May Alcott (21447)",
+        "url": "https://www.gutenberg.org/ebooks/514",
+        "autor": "Alcott, Louisa May, 1832-1888",
+        "portada": "/static/portadas/514.jpg",
+        "archivo": "514.txt"
+    },
+    {
+        "id": "49008",
+        "titulo": "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9] by William Shakespeare (21401)",
+        "url": "https://www.gutenberg.org/ebooks/49008",
+        "autor": "Shakespeare, William, 1564-1616",
+        "portada": "/static/portadas/49008.jpg",
+        "archivo": "49008.txt"
+    },
+    {
+        "id": "161",
+        "titulo": "Sense and Sensibility by Jane Austen (21245)",
+        "url": "https://www.gutenberg.org/ebooks/161",
+        "autor": "Austen, Jane, 1775-1817",
+        "portada": "/static/portadas/161.jpg",
+        "archivo": "161.txt"
+    },
+    {
+        "id": "4363",
+        "titulo": "Beyond Good and Evil by Friedrich Wilhelm Nietzsche (20728)",
+        "url": "https://www.gutenberg.org/ebooks/4363",
+        "autor": "Nietzsche, Friedrich Wilhelm, 1844-1900",
+        "portada": "/static/portadas/4363.jpg",
+        "archivo": "4363.txt"
+    },
+    {
+        "id": "1228",
+        "titulo": "On the Origin of Species By Means of Natural Selection by Charles Darwin (20610)",
+        "url": "https://www.gutenberg.org/ebooks/1228",
+        "autor": "Darwin, Charles, 1809-1882",
+        "portada": "/static/portadas/1228.jpg",
+        "archivo": "1228.txt"
+    },
+    {
+        "id": "7370",
+        "titulo": "Second Treatise of Government by John Locke (20338)",
+        "url": "https://www.gutenberg.org/ebooks/7370",
+        "autor": "Locke, John, 1632-1704",
+        "portada": "/static/portadas/7370.jpg",
+        "archivo": "7370.txt"
+    },
+    {
+        "id": "132",
+        "titulo": "The Art of War by active 6th century B.C. Sunzi (20266)",
+        "url": "https://www.gutenberg.org/ebooks/132",
+        "autor": "Sunzi, active 6th century B.C.",
+        "portada": "/static/portadas/132.jpg",
+        "archivo": "132.txt"
+    },
+    {
+        "id": "408",
+        "titulo": "The Souls of Black Folk by W. E. B.  Du Bois (20141)",
+        "url": "https://www.gutenberg.org/ebooks/408",
+        "autor": "Du Bois, W. E. B. (William Edward Burghardt), 1868-1963",
+        "portada": "/static/portadas/408.jpg",
+        "archivo": "408.txt"
+    },
+    {
+        "id": "34901",
+        "titulo": "On Liberty by John Stuart Mill (20089)",
+        "url": "https://www.gutenberg.org/ebooks/34901",
+        "autor": "Mill, John Stuart, 1806-1873",
+        "portada": "/static/portadas/34901.jpg",
+        "archivo": "34901.txt"
+    },
+    {
+        "id": "3300",
+        "titulo": "An Inquiry into the Nature and Causes of the Wealth of Nations by Adam Smith (20063)",
+        "url": "https://www.gutenberg.org/ebooks/3300",
+        "autor": "Smith, Adam, 1723-1790",
+        "portada": "/static/portadas/3300.jpg",
+        "archivo": "3300.txt"
+    },
+    {
+        "id": "36",
+        "titulo": "The war of the worlds by H. G.  Wells (19415)",
+        "url": "https://www.gutenberg.org/ebooks/36",
+        "autor": "Wells, H. G. (Herbert George), 1866-1946",
+        "portada": "/static/portadas/36.jpg",
+        "archivo": "36.txt"
+    },
+    {
+        "id": "16",
+        "titulo": "Peter Pan : by J. M.  Barrie (19106)",
+        "url": "https://www.gutenberg.org/ebooks/16",
+        "autor": "Barrie, J. M. (James Matthew), 1860-1937",
+        "portada": "/static/portadas/16.jpg",
+        "archivo": "16.txt"
+    },
+    {
+        "id": "135",
+        "titulo": "Les MisÃ©rables by Victor Hugo (18785)",
+        "url": "https://www.gutenberg.org/ebooks/135",
+        "autor": "Hugo, Victor, 1802-1885",
+        "portada": "/static/portadas/135.jpg",
+        "archivo": "135.txt"
+    },
+    {
+        "id": "2852",
+        "titulo": "The Hound of the Baskervilles by Arthur Conan Doyle (18220)",
+        "url": "https://www.gutenberg.org/ebooks/2852",
+        "autor": "Doyle, Arthur Conan, 1859-1930",
+        "portada": "/static/portadas/2852.jpg",
+        "archivo": "2852.txt"
+    },
+    {
+        "id": "829",
+        "titulo": "Gulliver's Travels into Several Remote Nations of the World by Jonathan Swift (18181)",
+        "url": "https://www.gutenberg.org/ebooks/829",
+        "autor": "Swift, Jonathan, 1667-1745",
+        "portada": "/static/portadas/829.jpg",
+        "archivo": "829.txt"
+    },
+    {
+        "id": "20203",
+        "titulo": "Autobiography of Benjamin Franklin by Benjamin Franklin (17549)",
+        "url": "https://www.gutenberg.org/ebooks/20203",
+        "autor": "Franklin, Benjamin, 1706-1790",
+        "portada": "/static/portadas/20203.jpg",
+        "archivo": "20203.txt"
+    },
+    {
+        "id": "244",
+        "titulo": "A Study in Scarlet by Arthur Conan Doyle (17322)",
+        "url": "https://www.gutenberg.org/ebooks/244",
+        "autor": "Doyle, Arthur Conan, 1859-1930",
+        "portada": "/static/portadas/244.jpg",
+        "archivo": "244.txt"
+    },
+    {
+        "id": "67098",
+        "titulo": "Winnie-the-Pooh by A. A.  Milne (16797)",
+        "url": "https://www.gutenberg.org/ebooks/67098",
+        "autor": "Milne, A. A. (Alan Alexander), 1882-1956",
+        "portada": "/static/portadas/67098.jpg",
+        "archivo": "67098.txt"
+    },
+    {
+        "id": "2148",
+        "titulo": "The Works of Edgar Allan Poe â Volume 2 by Edgar Allan Poe (16727)",
+        "url": "https://www.gutenberg.org/ebooks/2148",
+        "autor": "Poe, Edgar Allan, 1809-1849",
+        "portada": "/static/portadas/2148.jpg",
+        "archivo": "2148.txt"
+    },
+    {
+        "id": "996",
+        "titulo": "Don Quixote by Miguel de Cervantes Saavedra (16681)",
+        "url": "https://www.gutenberg.org/ebooks/996",
+        "autor": "Cervantes Saavedra, Miguel de, 1547-1616",
+        "portada": "/static/portadas/996.jpg",
+        "archivo": "996.txt"
+    },
+    {
+        "id": "42324",
+        "titulo": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley (16663)",
+        "url": "https://www.gutenberg.org/ebooks/42324",
+        "autor": "Shelley, Mary Wollstonecraft, 1797-1851",
+        "portada": "/static/portadas/42324.jpg",
+        "archivo": "42324.txt"
+    },
+    {
+        "id": "36034",
+        "titulo": "White nights, and other stories by Fyodor Dostoyevsky (16650)",
+        "url": "https://www.gutenberg.org/ebooks/36034",
+        "autor": "Dostoyevsky, Fyodor, 1821-1881",
+        "portada": "/static/portadas/36034.jpg",
+        "archivo": "36034.txt"
+    },
+    {
+        "id": "1399",
+        "titulo": "Anna Karenina by graf Leo Tolstoy (16551)",
+        "url": "https://www.gutenberg.org/ebooks/1399",
+        "autor": "Tolstoy, Leo, graf, 1828-1910",
+        "portada": "/static/portadas/1399.jpg",
+        "archivo": "1399.txt"
+    },
+    {
+        "id": "2000",
+        "titulo": "Don Quijote by Miguel de Cervantes Saavedra (16114)",
+        "url": "https://www.gutenberg.org/ebooks/2000",
+        "autor": "Cervantes Saavedra, Miguel de, 1547-1616",
+        "portada": "/static/portadas/2000.jpg",
+        "archivo": "2000.txt"
+    },
+    {
+        "id": "41445",
+        "titulo": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley (16029)",
+        "url": "https://www.gutenberg.org/ebooks/41445",
+        "autor": "Shelley, Mary Wollstonecraft, 1797-1851",
+        "portada": "/static/portadas/41445.jpg",
+        "archivo": "41445.txt"
+    },
+    {
+        "id": "8800",
+        "titulo": "The divine comedy by Dante Alighieri (15780)",
+        "url": "https://www.gutenberg.org/ebooks/8800",
+        "autor": "Dante Alighieri, 1265-1321",
+        "portada": "/static/portadas/8800.jpg",
+        "archivo": "8800.txt"
+    },
+    {
+        "id": "12",
+        "titulo": "Through the Looking-Glass by Lewis Carroll (15593)",
+        "url": "https://www.gutenberg.org/ebooks/12",
+        "autor": "Carroll, Lewis, 1832-1898",
+        "portada": "/static/portadas/12.jpg",
+        "archivo": "12.txt"
+    },
+    {
+        "id": "600",
+        "titulo": "Notes from the Underground by Fyodor Dostoyevsky (15174)",
+        "url": "https://www.gutenberg.org/ebooks/600",
+        "autor": "Dostoyevsky, Fyodor, 1821-1881",
+        "portada": "/static/portadas/600.jpg",
+        "archivo": "600.txt"
+    },
+    {
+        "id": "2814",
+        "titulo": "Dubliners by James Joyce (15159)",
+        "url": "https://www.gutenberg.org/ebooks/2814",
+        "autor": "Joyce, James, 1882-1941",
+        "portada": "/static/portadas/2814.jpg",
+        "archivo": "2814.txt"
+    },
+    {
+        "id": "27827",
+        "titulo": "The Kama Sutra of Vatsyayana by Vatsyayana (14982)",
+        "url": "https://www.gutenberg.org/ebooks/27827",
+        "autor": "Vatsyayana",
+        "portada": "/static/portadas/27827.jpg",
+        "archivo": "27827.txt"
+    },
+    {
+        "id": "45109",
+        "titulo": "The Enchiridion by Epictetus (14893)",
+        "url": "https://www.gutenberg.org/ebooks/45109",
+        "autor": "Epictetus, 55-135",
+        "portada": "/static/portadas/45109.jpg",
+        "archivo": "45109.txt"
+    },
+    {
+        "id": "113",
+        "titulo": "The Secret Garden by Frances Hodgson Burnett (14880)",
+        "url": "https://www.gutenberg.org/ebooks/113",
+        "autor": "Burnett, Frances Hodgson, 1849-1924",
+        "portada": "/static/portadas/113.jpg",
+        "archivo": "113.txt"
+    },
+    {
+        "id": "10007",
+        "titulo": "Carmilla by Joseph Sheridan Le Fanu (14860)",
+        "url": "https://www.gutenberg.org/ebooks/10007",
+        "autor": "Le Fanu, Joseph Sheridan, 1814-1873",
+        "portada": "/static/portadas/10007.jpg",
+        "archivo": "10007.txt"
+    },
+    {
+        "id": "105",
+        "titulo": "Persuasion by Jane Austen (14327)",
+        "url": "https://www.gutenberg.org/ebooks/105",
+        "autor": "Austen, Jane, 1775-1817",
+        "portada": "/static/portadas/105.jpg",
+        "archivo": "105.txt"
+    },
+    {
+        "id": "730",
+        "titulo": "Oliver Twist by Charles Dickens (14093)",
+        "url": "https://www.gutenberg.org/ebooks/730",
+        "autor": "Dickens, Charles, 1812-1870",
+        "portada": "/static/portadas/730.jpg",
+        "archivo": "730.txt"
+    }
+]

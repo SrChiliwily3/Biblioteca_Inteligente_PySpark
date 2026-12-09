@@ -1,0 +1,910 @@
+
+/* =================================
+   1. VARIABLES DE COLORES
+================================= */
+
+:root {
+    --fondo: #f5f3ff;
+    --superficie: #ffffff;
+    --superficie-secundaria: #f8f7ff;
+    --texto: #252344;
+    --texto-secundario: #77758f;
+    --borde: #e8e4f3;
+    --primario: #7655d9;
+    --primario-hover: #6040bd;
+    --sombra: 0 8px 25px rgba(54, 35, 100, 0.08);
+    --encabezado: #30205e;
+    --campo: #ffffff;
+}
+
+/* =================================
+   2. MODO OSCURO
+================================= */
+
+body.modo-oscuro {
+    --fondo: #111322;
+    --superficie: #1c2033;
+    --superficie-secundaria: #252a40;
+    --texto: #f1f0ff;
+    --texto-secundario: #a8abc2;
+    --borde: #343951;
+    --primario: #a78bfa;
+    --primario-hover: #8b6ce5;
+    --sombra: 0 8px 25px rgba(0, 0, 0, 0.22);
+    --encabezado: #19152d;
+    --campo: #252a40;
+}
+
+/* =================================
+   3. CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* =================================
+   4. ENCABEZADO
+================================= */
+
+header {
+    background: linear-gradient(135deg, #30205e, #7655d9, #4d7ce8);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 25px rgba(66, 44, 125, 0.2);
+}
+
+body.modo-oscuro header {
+    background: linear-gradient(135deg, #19152d, #30205e, #263d70);
+}
+
+header h1 {
+    font-size: 34px;
+    font-weight: 750;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    color: #e9e2ff;
+    font-size: 16px;
+}
+
+/* =================================
+   5. BOTÓN DE TEMA
+================================= */
+
+#botonTema {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+}
+
+#botonTema:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   6. CONTENIDO PRINCIPAL
+================================= */
+
+main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* =================================
+   7. TARJETAS PRINCIPALES
+================================= */
+
+.tarjeta {
+    background: var(--superficie);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+    min-width: 0;
+    transition: transform 0.25s, background 0.3s, box-shadow 0.25s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(80, 55, 150, 0.12);
+}
+
+.tarjeta h2 {
+    color: var(--texto);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.tarjeta > p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* =================================
+   8. ETIQUETAS
+================================= */
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+/* =================================
+   9. CAMPOS Y SELECTORES
+================================= */
+
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--campo);
+    color: var(--texto);
+    font-size: 14px;
+    font-family: inherit;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primario);
+    box-shadow: 0 0 0 3px rgba(118, 85, 217, 0.15);
+}
+
+/* =================================
+   10. BOTONES
+================================= */
+
+button:not(#botonTema) {
+    display: inline-block;
+    background: var(--primario);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 650;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:not(#botonTema):hover {
+    background: var(--primario-hover);
+    transform: translateY(-2px);
+}
+
+button:not(#botonTema):active {
+    transform: scale(0.98);
+}
+
+/* =================================
+   11. MENSAJES
+================================= */
+
+#mensajeDescarga,
+#mensajeProcesamiento {
+    margin-top: 15px;
+    padding: 11px;
+    border-radius: 9px;
+    background: var(--superficie-secundaria);
+    color: var(--primario);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   12. RESULTADOS
+================================= */
+
+#resultadoPalabras,
+#resultadoRecomendaciones {
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+#resultadoPalabras h3,
+#resultadoRecomendaciones h3 {
+    color: var(--texto);
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+#resultadoPalabras p {
+    background: var(--superficie-secundaria);
+    border-left: 4px solid var(--primario);
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    border-radius: 6px;
+    color: var(--texto);
+}
+
+/* =================================
+   13. TARJETAS DE RECOMENDACIONES
+================================= */
+
+.resultado-libro {
+    background: var(--superficie-secundaria);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 13px;
+    transition: transform 0.2s, border 0.2s;
+}
+
+.resultado-libro:hover {
+    transform: translateX(3px);
+    border-color: var(--primario);
+}
+
+.resultado-libro h4 {
+    color: var(--texto);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.resultado-libro p {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 0 10px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+/* =================================
+   14. NIVELES DE SIMILITUD
+================================= */
+
+.nivel-similitud {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.nivel-similitud.baja {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.nivel-similitud.media {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.nivel-similitud.alta {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* =================================
+   15. PIE DE PÁGINA
+================================= */
+
+footer {
+    background: var(--encabezado);
+    color: #e5ddff;
+    text-align: center;
+    padding: 24px 15px;
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+/* =================================
+   16. DISEÑO RESPONSIVO
+================================= */
+
+@media (max-width: 750px) {
+
+    header {
+        padding: 75px 15px 35px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    #botonTema {
+        top: 15px;
+        right: 15px;
+    }
+
+    main {
+        width: 92%;
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+        gap: 18px;
+    }
+
+    .tarjeta {
+        padding: 22px;
+    }
+
+    .tarjeta h2 {
+        font-size: 19px;
+    }
+
+    button:not(#botonTema) {
+        width: 100%;
+    }
+}
+
+/* Detalles adicionales del encabezado */
+
+.encabezado-contenido {
+    max-width: 800px;
+    margin: auto;
+}
+
+.etiqueta-proyecto {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    color: #eee8ff;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+/* Iconos de las secciones */
+
+.icono-seccion {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--superficie-secundaria);
+    border: 1px solid var(--borde);
+    border-radius: 13px;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+/* =================================
+   BARRA DE CARGA PYSPARK
+================================= */
+
+.contenedor-carga {
+    margin-top: 22px;
+    padding: 16px;
+    background: var(--superficie-secundaria);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+.contenedor-carga[hidden] {
+    display: none;
+}
+
+.texto-carga {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 12px;
+    background: var(--borde);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-progreso-animada {
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(90deg, #7655d9, #a78bfa);
+    border-radius: 20px;
+    animation: cargarProgreso 1.5s ease-in-out infinite;
+}
+
+.contenedor-carga small {
+    display: block;
+    margin-top: 12px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+@keyframes cargarProgreso {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+/* =================================
+   BOTONES DURANTE LA CARGA
+================================= */
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+button:disabled:hover {
+    background: var(--primario);
+}
+
+/* BOTÓN CANCELAR DESCARGA */
+
+.boton-cancelar {
+    background: #dc3545;
+    color: white;
+    margin-top: 12px;
+}
+
+.boton-cancelar:hover {
+    background: #b02a37;
+}
+
+.boton-cancelar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.boton-cancelar[hidden] {
+    display: none;
+}
+
+/* ==================================
+   CATÁLOGO VISUAL DE LIBROS
+================================== */
+
+#catalogoLibros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.libro-card {
+    background: var(--superficie, #ffffff);
+    border: 1px solid var(--borde, #e2e8f0);
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: left;
+    padding: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.libro-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.13);
+}
+
+.portada-libro {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    background: #edf1f5;
+    border-radius: 9px;
+    display: block;
+}
+
+.libro-card h3 {
+    font-size: 14px;
+    margin: 14px 3px 6px;
+    line-height: 1.4;
+}
+
+.libro-card p {
+    font-size: 12px;
+    margin: 0 3px;
+    color: var(--texto-secundario, #64748b);
+}
+
+.portada-vacia {
+    width: 100%;
+    height: 245px;
+    background: #edf1f5;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+}
+
+#catalogoLibros:empty::after {
+    content: "Todavía no hay libros disponibles.";
+    color: var(--texto-secundario, #64748b);
+}
+
+@media (max-width: 600px) {
+    #catalogoLibros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .portada-libro,
+    .portada-vacia {
+        height: 190px;
+    }
+}
+.contenedor-acciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.contenedor-acciones .seccion {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .contenedor-acciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   17. LECTOR DIGITAL PROFESIONAL
+========================================= */
+
+.lector {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: var(--superficie);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.lector[hidden] {
+    display: none !important;
+}
+
+/* ENCABEZADO DEL LIBRO */
+
+.lector-cabecera {
+    flex-shrink: 0;
+    min-height: 76px;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: var(--encabezado);
+    color: white;
+}
+
+.lector-titulos {
+    min-width: 0;
+}
+
+.lector-cabecera h3 {
+    color: white;
+    font-size: 18px;
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+}
+
+.lector-cabecera p {
+    color: #ddd6fe;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* BOTÓN CERRAR */
+
+.lector .cerrar-lector {
+    width: auto;
+    flex-shrink: 0;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 15px;
+}
+
+.lector .cerrar-lector:hover {
+    background: #b91c1c;
+}
+
+/* HERRAMIENTAS */
+
+.lector-herramientas {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+    background: var(--superficie-secundaria);
+    border-bottom: 1px solid var(--borde);
+}
+
+.lector-tamano {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.lector-tamano span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+.lector .lector-herramientas button {
+    width: auto;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+    background: var(--superficie);
+    color: var(--texto);
+    font-size: 12px;
+}
+
+.lector .lector-herramientas button:hover {
+    background: var(--superficie-secundaria);
+    transform: translateY(-1px);
+}
+
+.lector-herramientas select {
+    width: auto;
+    min-width: 115px;
+    margin: 0;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* PROGRESO DE LECTURA */
+
+.progreso-lectura {
+    flex-shrink: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--borde);
+}
+
+.progreso-lectura-relleno {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7655d9, #4d7ce8);
+    transition: width 0.3s ease;
+}
+
+/* PÁGINA DEL LIBRO */
+
+.lector-contenido {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    padding: 55px 25px;
+    background: #fffdf7;
+    color: #292524;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 2;
+    letter-spacing: 0.2px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+    scroll-behavior: smooth;
+}
+
+/* ANCHO DE LECTURA CÓMODO */
+
+.lector-contenido {
+    scrollbar-width: thin;
+    scrollbar-color: #a78bfa transparent;
+}
+
+/* FONDO SEPIA */
+
+.lector-contenido.sepia {
+    background: #f4ecd8;
+    color: #594735;
+}
+
+/* FONDO OSCURO */
+
+.lector-contenido.oscuro {
+    background: #171827;
+    color: #e5e7eb;
+}
+
+/* CONTROLES DE PÁGINA */
+
+.lector-controles {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 12px;
+    background: var(--superficie-secundaria);
+    border-top: 1px solid var(--borde);
+}
+
+.lector .lector-controles button {
+    width: auto;
+    min-width: 110px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    background: var(--primario);
+    color: white;
+}
+
+.lector .lector-controles button:hover {
+    background: var(--primario-hover);
+}
+
+.lector-controles span {
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ESTADÍSTICAS */
+
+.lector-estadisticas {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 5%;
+    background: var(--superficie);
+    color: var(--texto-secundario);
+    border-top: 1px solid var(--borde);
+    font-size: 11px;
+}
+
+/* MODO OSCURO */
+
+body.modo-oscuro .lector-herramientas {
+    background: #252a40;
+}
+
+body.modo-oscuro .lector .lector-herramientas button {
+    background: #1c2033;
+    color: #f1f0ff;
+    border-color: #343951;
+}
+
+body.modo-oscuro .lector .lector-herramientas button:hover {
+    background: #343951;
+}
+
+body.modo-oscuro .lector-controles {
+    background: #252a40;
+}
+
+body.modo-oscuro .lector-estadisticas {
+    background: #1c2033;
+}
+
+/* MÓVILES */
+
+@media (max-width: 650px) {
+
+    .lector-cabecera {
+        padding: 12px;
+        min-height: 65px;
+    }
+
+    .lector-cabecera h3 {
+        font-size: 14px;
+    }
+
+    .lector-cabecera p {
+        font-size: 10px;
+    }
+
+    .lector .cerrar-lector {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .lector-herramientas {
+        gap: 7px;
+        padding: 9px 5px;
+    }
+
+    .lector .lector-herramientas button {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .lector-tamano span {
+        font-size: 10px;
+    }
+
+    .lector-herramientas select {
+        min-width: 90px;
+        padding: 7px;
+    }
+
+    .lector-contenido {
+        padding: 25px 20px;
+        font-size: 18px;
+        line-height: 1.85;
+    }
+
+    .lector-controles {
+        gap: 7px;
+        padding: 9px 5px;
+    }
+
+    .lector .lector-controles button {
+        min-width: 90px;
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .lector-controles span {
+        font-size: 11px;
+    }
+
+    .lector-estadisticas {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+}

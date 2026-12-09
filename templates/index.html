@@ -1,0 +1,1288 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Inteligente PySpark</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            position: relative;
+            text-align: center;
+            padding: 65px 20px 55px;
+        }
+
+        .encabezado-contenido h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        #botonTema {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .tarjeta { margin-bottom: 30px; }
+
+        .contenedor-acciones {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contenedor-acciones .tarjeta {
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .contenedor-acciones input { max-width: 100%; }
+
+        .encabezado-catalogo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .contador-libros {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            background: var(--superficie-secundaria);
+        }
+
+        #selectorBiblioteca {
+            width: 100%;
+            max-width: 550px;
+            padding: 12px;
+            margin: 12px 0 20px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--superficie);
+            color: var(--texto);
+        }
+
+        .portada-seleccionada {
+            margin: 20px auto;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            background: var(--superficie-secundaria);
+            min-height: 150px;
+        }
+
+        .portada-seleccionada img {
+            width: 210px;
+            height: 300px;
+            object-fit: contain;
+            border-radius: 9px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.2);
+        }
+
+        .portada-seleccionada h3 {
+            margin-top: 18px;
+            font-size: 19px;
+        }
+
+        .portada-seleccionada p {
+            margin-top: 10px;
+            color: var(--texto-secundario);
+        }
+
+        .portada-no-disponible {
+            font-size: 48px;
+            padding: 30px;
+        }
+
+        .boton-leer {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* LECTOR A PANTALLA COMPLETA */
+
+        .lector {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: var(--superficie);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .lector[hidden] { display: none !important; }
+
+        .lector-cabecera {
+            flex-shrink: 0;
+            min-height: 76px;
+            padding: 12px 5%;
+            background: var(--encabezado);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lector-titulos { min-width: 0; }
+
+        .lector-cabecera h3 {
+            margin: 0 0 5px;
+            color: white;
+            font-size: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .lector-cabecera p {
+            margin: 0;
+            color: #ddd6fe;
+            font-size: 12px;
+        }
+
+        .cerrar-lector {
+            flex-shrink: 0;
+            width: auto !important;
+            background: #dc3545 !important;
+            color: white !important;
+            border: none !important;
+            padding: 10px 15px !important;
+            border-radius: 8px;
+        }
+
+        /* HERRAMIENTAS */
+
+        .lector-herramientas {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px;
+            background: var(--superficie-secundaria);
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .lector-tamano {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lector-tamano span {
+            color: var(--texto);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .lector-herramientas button {
+            width: auto !important;
+            padding: 8px 12px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            background: var(--superficie);
+            color: var(--texto);
+            font-size: 12px;
+        }
+
+        .lector-herramientas select {
+            width: auto;
+            max-width: 150px;
+            margin: 0;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        /* PROGRESO */
+
+        .progreso-lectura {
+            flex-shrink: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--borde);
+        }
+
+        .progreso-lectura-relleno {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #7655d9, #4d7ce8);
+            transition: width .3s ease;
+        }
+
+        /* HOJA DE LECTURA */
+
+        .lector-zona {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            background: #e9e7e3;
+            padding: 30px 15px;
+            scroll-behavior: smooth;
+        }
+
+        .lector-contenido {
+            width: 100%;
+            max-width: 850px;
+            min-height: 100%;
+            margin: 0 auto;
+            padding: 65px 85px;
+            background: #fffdf7;
+            color: #292524;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            line-height: 2;
+            letter-spacing: .2px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            text-align: left;
+            box-shadow: 0 5px 25px rgba(0,0,0,.10);
+            border-radius: 3px;
+        }
+
+        .lector-contenido.oscuro {
+            background: #171827;
+            color: #e5e7eb;
+        }
+
+        .lector-contenido.sepia {
+            background: #f4ecd8;
+            color: #594735;
+        }
+
+        /* CONTROLES */
+
+        .lector-controles {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 11px;
+            background: var(--superficie-secundaria);
+            border-top: 1px solid var(--borde);
+        }
+
+        .lector-controles button {
+            width: auto !important;
+            min-width: 110px;
+            padding: 10px 15px;
+            border-radius: 9px;
+        }
+
+        .lector-controles span {
+            color: var(--texto);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lector-estadisticas {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 9px 5%;
+            background: var(--superficie);
+            border-top: 1px solid var(--borde);
+            color: var(--texto-secundario);
+            font-size: 11px;
+        }
+
+        .lector-mensaje {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 7px;
+            font-size: 11px;
+            background: var(--superficie);
+            color: var(--texto-secundario);
+        }
+
+        /* CARGA */
+
+        .contenedor-carga {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--superficie-secundaria);
+            border: 1px solid var(--borde);
+        }
+
+        .contenedor-carga[hidden] { display: none !important; }
+
+        .texto-carga {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .barra-progreso {
+            width: 100%;
+            height: 12px;
+            background: var(--borde);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .barra-progreso-animada {
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(90deg, #7655d9, #a78bfa);
+            border-radius: 20px;
+            animation: cargarProgreso 1.5s ease-in-out infinite;
+        }
+
+        .contenedor-carga small {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--texto-secundario);
+        }
+
+        @keyframes cargarProgreso {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(300%); }
+        }
+
+        .boton-cancelar {
+            background: #dc3545 !important;
+            color: white !important;
+            margin-left: 8px;
+        }
+
+        /* PALABRAS Y RECOMENDACIONES */
+
+        .palabra-item {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: var(--superficie-secundaria);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .lista-recomendaciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .resultado-libro {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            background: var(--superficie);
+            min-width: 0;
+        }
+
+        .portada-recomendacion {
+            width: 85px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 7px;
+            background: #edf1f5;
+            flex-shrink: 0;
+        }
+
+        .informacion-recomendacion { min-width: 0; }
+
+        .informacion-recomendacion h4 {
+            margin: 0 0 7px;
+            font-size: 14px;
+        }
+
+        .informacion-recomendacion p {
+            font-size: 12px;
+            margin: 6px 0;
+        }
+
+        .nivel-similitud {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .nivel-similitud.alta { background: #dcfce7; color: #166534; }
+        .nivel-similitud.media { background: #fef3c7; color: #92400e; }
+        .nivel-similitud.baja { background: #fee2e2; color: #991b1b; }
+
+        .mensaje-error { color: #dc3545; }
+        .mensaje-exito { color: #16a34a; }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 45px;
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 768px) {
+            .contenedor-acciones { grid-template-columns: 1fr; }
+
+            .lector-zona { padding: 15px 8px; }
+
+            .lector-contenido {
+                padding: 30px 22px;
+                font-size: 17px;
+                line-height: 1.85;
+            }
+        }
+
+        @media (max-width: 650px) {
+            #botonTema {
+                position: static;
+                margin-bottom: 20px;
+            }
+
+            header { padding: 25px 15px 35px; }
+
+            .encabezado-contenido h1 { font-size: 27px; }
+
+            main { width: 94%; }
+
+            .lista-recomendaciones { grid-template-columns: 1fr; }
+
+            .texto-carga { flex-direction: column; }
+
+            .boton-cancelar { margin-left: 0; }
+
+            .lector-cabecera { padding: 10px 12px; }
+
+            .lector-cabecera h3 { font-size: 14px; }
+
+            .lector-cabecera p { font-size: 10px; }
+
+            .lector-herramientas {
+                gap: 7px;
+                padding: 8px 4px;
+            }
+
+            .lector-herramientas button {
+                padding: 7px;
+                font-size: 10px;
+            }
+
+            .lector-herramientas select {
+                max-width: 100px;
+                font-size: 10px;
+            }
+
+            .lector-controles { gap: 7px; }
+
+            .lector-controles button {
+                min-width: 85px;
+                padding: 8px;
+                font-size: 11px;
+            }
+
+            .lector-estadisticas {
+                justify-content: center;
+                font-size: 10px;
+            }
+
+            .cerrar-lector {
+                padding: 8px !important;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <button id="botonTema" onclick="cambiarTema()">🌙 Modo oscuro</button>
+
+    <div class="encabezado-contenido">
+        <h1>📚 Biblioteca Inteligente</h1>
+        <p>Análisis y recomendación de libros utilizando Python y PySpark</p>
+        <span class="etiqueta-proyecto">SISTEMA DE ANÁLISIS LITERARIO</span>
+    </div>
+</header>
+
+<main>
+
+    <div class="contenedor-acciones">
+
+        <section class="tarjeta">
+            <div class="icono-seccion">📥</div>
+            <h2>1. Descargar libros</h2>
+            <p>Obtén libros populares de Project Gutenberg para analizarlos.</p>
+
+            <label for="cantidadDescarga">Cantidad de libros (1-100):</label>
+            <input type="number" id="cantidadDescarga" value="10" min="1" max="100">
+
+            <button id="botonDescargar" onclick="descargar()">Descargar libros</button>
+
+            <button id="botonCancelar" class="boton-cancelar"
+                onclick="cancelarDescarga()" hidden>✖ Cancelar descarga</button>
+
+            <div id="contenedorCargaDescarga" class="contenedor-carga" hidden>
+                <div class="texto-carga">
+                    <span>Descargando libros y portadas...</span>
+                    <span>Por favor espera</span>
+                </div>
+                <div class="barra-progreso">
+                    <div class="barra-progreso-animada"></div>
+                </div>
+                <small>Conectando con Project Gutenberg y obteniendo textos e imágenes.</small>
+            </div>
+
+            <p id="mensajeDescarga"></p>
+        </section>
+
+        <section class="tarjeta">
+            <div class="icono-seccion">⚙️</div>
+            <h2>2. Procesamiento PySpark</h2>
+            <p>Calcula los vectores TF-IDF y la matriz de similitud entre libros.</p>
+
+            <button id="botonProcesar" onclick="procesar()">Procesar libros</button>
+
+            <div id="contenedorCarga" class="contenedor-carga" hidden>
+                <div class="texto-carga">
+                    <span>Procesando libros...</span>
+                    <span>Por favor espera</span>
+                </div>
+                <div class="barra-progreso">
+                    <div class="barra-progreso-animada"></div>
+                </div>
+                <small>PySpark está analizando los textos y calculando TF-IDF.</small>
+            </div>
+
+            <p id="mensajeProcesamiento"></p>
+        </section>
+
+    </div>
+
+    <section class="tarjeta">
+        <div class="icono-seccion">📚</div>
+
+        <div class="encabezado-catalogo">
+            <div>
+                <h2>3. Biblioteca de libros</h2>
+                <p>Selecciona un libro para consultar su portada y leerlo directamente desde la página.</p>
+            </div>
+            <span id="contadorLibros" class="contador-libros">0 libros</span>
+        </div>
+
+        <label for="selectorBiblioteca">Selecciona un libro:</label>
+
+        <select id="selectorBiblioteca" onchange="mostrarPortada()">
+            <option value="">Cargando libros...</option>
+        </select>
+
+        <div id="portadaSeleccionada" class="portada-seleccionada">
+            <p>📖 Selecciona un libro para mostrar su portada.</p>
+        </div>
+    </section>
+
+    <!-- LECTOR -->
+
+    <div id="lectorLibro" class="lector" hidden>
+
+        <div class="lector-cabecera">
+            <div class="lector-titulos">
+                <h3 id="tituloLector">Lector digital</h3>
+                <p id="autorLector"></p>
+            </div>
+
+            <button class="cerrar-lector" onclick="cerrarLector()">✖ Salir del lector</button>
+        </div>
+
+        <div class="lector-herramientas">
+
+            <div class="lector-tamano">
+                <span>Letra:</span>
+                <button onclick="cambiarTamano(-1)">A-</button>
+                <button onclick="cambiarTamano(1)">A+</button>
+            </div>
+
+            <div class="lector-tamano">
+                <span>Tipografía:</span>
+                <select id="tipoLetra" onchange="cambiarTipografia()">
+                    <option value="Georgia">Georgia</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="'Times New Roman'">Times New Roman</option>
+                    <option value="monospace">Monospace</option>
+                </select>
+            </div>
+
+            <div class="lector-tamano">
+                <span>Fondo:</span>
+                <button onclick="cambiarFondo('claro')">☀️ Claro</button>
+                <button onclick="cambiarFondo('sepia')">📜 Sepia</button>
+                <button onclick="cambiarFondo('oscuro')">🌙 Oscuro</button>
+            </div>
+
+        </div>
+
+        <div class="progreso-lectura">
+            <div id="barraProgresoLectura" class="progreso-lectura-relleno"></div>
+        </div>
+
+        <div class="lector-zona" id="zonaLectura">
+            <div id="contenidoLibro" class="lector-contenido">Cargando libro...</div>
+        </div>
+
+        <div class="lector-controles">
+            <button id="paginaAnterior" onclick="cambiarPagina(-1)">← Anterior</button>
+            <span id="numeroPagina">Página 1 de 1</span>
+            <button id="paginaSiguiente" onclick="cambiarPagina(1)">Siguiente →</button>
+        </div>
+
+        <div class="lector-estadisticas">
+            <span id="porcentajeLectura">Progreso: 0%</span>
+            <span id="totalPalabras">Palabras: --</span>
+            <span id="estadoLectura">Lectura en curso</span>
+        </div>
+
+        <div id="mensajeLector" class="lector-mensaje"></div>
+
+    </div>
+
+    <section class="tarjeta">
+        <div class="icono-seccion">🔎</div>
+        <h2>4. Palabras representativas</h2>
+        <p>Identifica los términos más importantes de cada libro.</p>
+
+        <label for="libroPalabras">Selecciona un libro:</label>
+        <select id="libroPalabras"><option value="">Selecciona un libro</option></select>
+
+        <label for="cantidadPalabras">Cantidad de palabras:</label>
+        <input type="number" id="cantidadPalabras" value="10" min="1" max="100">
+
+        <button onclick="buscarPalabras()">Mostrar palabras</button>
+        <div id="resultadoPalabras"></div>
+    </section>
+
+    <section class="tarjeta">
+        <div class="icono-seccion">✨</div>
+        <h2>5. Recomendación de libros</h2>
+        <p>Encuentra libros relacionados según su contenido y similitud.</p>
+
+        <label for="libroRecomendacion">Selecciona un libro:</label>
+        <select id="libroRecomendacion"><option value="">Selecciona un libro</option></select>
+
+        <label for="cantidadRecomendaciones">Cantidad de recomendaciones:</label>
+        <input type="number" id="cantidadRecomendaciones" value="5" min="1" max="100">
+
+        <button onclick="buscarRecomendaciones()">Recomendar libros</button>
+        <div id="resultadoRecomendaciones" class="lista-recomendaciones"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>📚 Biblioteca Inteligente | Proyecto académico</p>
+    <p>Desarrollado con Python, Flask, PySpark y TF-IDF</p>
+</footer>
+
+<script>
+    let descargaEnCurso = false;
+    let librosBiblioteca = [];
+    let libroActual = null;
+    let paginaActual = 1;
+    let totalPaginas = 1;
+
+    let tamanoLetra = Number(localStorage.getItem("tamanoLector")) || 19;
+    let fondoLector = localStorage.getItem("fondoLector") || "claro";
+    let tipografiaLector = localStorage.getItem("tipografiaLector") || "Georgia";
+
+    // DESCARGAR LIBROS
+
+    async function descargar() {
+        const cantidad = Number(document.getElementById("cantidadDescarga").value);
+        const mensaje = document.getElementById("mensajeDescarga");
+        const boton = document.getElementById("botonDescargar");
+        const botonCancelar = document.getElementById("botonCancelar");
+        const carga = document.getElementById("contenedorCargaDescarga");
+
+        if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 100) {
+            mensaje.textContent = "Ingresa una cantidad entre 1 y 100.";
+            return;
+        }
+
+        if (descargaEnCurso) return;
+
+        descargaEnCurso = true;
+        carga.hidden = false;
+        botonCancelar.hidden = false;
+        boton.disabled = true;
+        botonCancelar.disabled = false;
+        boton.textContent = "Descargando...";
+        mensaje.textContent = "Preparando descarga de libros...";
+
+        try {
+            const respuesta = await fetch("/api/descargar", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({cantidad})
+            });
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) throw new Error(datos.error || "Error al descargar libros.");
+
+            if (datos.cancelada) {
+                mensaje.textContent = "Descarga cancelada. Libros conservados: " + datos.cantidad;
+            } else {
+                mensaje.textContent = datos.mensaje + ". Libros disponibles: " + datos.cantidad;
+            }
+
+            mensaje.className = "mensaje-exito";
+
+        } catch (error) {
+            mensaje.textContent = "Error: " + error.message;
+            mensaje.className = "mensaje-error";
+
+        } finally {
+            descargaEnCurso = false;
+            carga.hidden = true;
+            botonCancelar.hidden = true;
+            boton.disabled = false;
+            botonCancelar.disabled = false;
+            boton.textContent = "Descargar libros";
+            botonCancelar.textContent = "✖ Cancelar descarga";
+            await cargarLibros();
+        }
+    }
+
+    // CANCELAR DESCARGA
+
+    async function cancelarDescarga() {
+        const boton = document.getElementById("botonCancelar");
+        const mensaje = document.getElementById("mensajeDescarga");
+
+        boton.disabled = true;
+        boton.textContent = "Cancelando...";
+        mensaje.textContent = "Solicitando cancelación...";
+
+        try {
+            const respuesta = await fetch("/api/cancelar-descarga", {method: "POST"});
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(datos.error || datos.mensaje || "No se pudo cancelar.");
+            }
+
+            mensaje.textContent = "Cancelación solicitada. Esperando...";
+
+        } catch (error) {
+            mensaje.textContent = "Error: " + error.message;
+            boton.disabled = false;
+            boton.textContent = "✖ Cancelar descarga";
+        }
+    }
+
+    // CARGAR LIBROS
+
+    async function cargarLibros() {
+        const contador = document.getElementById("contadorLibros");
+        const selector = document.getElementById("selectorBiblioteca");
+        const portada = document.getElementById("portadaSeleccionada");
+
+        try {
+            const respuesta = await fetch("/api/libros");
+            const libros = await respuesta.json();
+
+            if (!respuesta.ok) throw new Error(libros.error || "No se pudieron cargar libros.");
+
+            librosBiblioteca = libros;
+            contador.textContent = libros.length + (libros.length === 1 ? " libro" : " libros");
+            selector.innerHTML = '<option value="">Selecciona un libro</option>';
+
+            const selectores = [
+                document.getElementById("libroPalabras"),
+                document.getElementById("libroRecomendacion")
+            ];
+
+            selectores.forEach(select => {
+                select.innerHTML = '<option value="">Selecciona un libro</option>';
+            });
+
+            libros.forEach(libro => {
+                const opcion = document.createElement("option");
+                opcion.value = libro.id;
+                opcion.textContent = libro.titulo;
+                selector.appendChild(opcion);
+
+                selectores.forEach(select => {
+                    const otra = document.createElement("option");
+                    otra.value = libro.id;
+                    otra.textContent = libro.titulo;
+                    select.appendChild(otra);
+                });
+            });
+
+            portada.innerHTML = libros.length
+                ? "<p>📖 Selecciona un libro para mostrar su portada.</p>"
+                : "<p>📚 Todavía no hay libros disponibles.</p>";
+
+        } catch (error) {
+            console.error(error);
+            contador.textContent = "Error al cargar";
+            selector.innerHTML = '<option value="">No se pudieron cargar los libros</option>';
+            portada.textContent = "Error: " + error.message;
+        }
+    }
+
+    // MOSTRAR PORTADA
+
+    function mostrarPortada() {
+        const id = document.getElementById("selectorBiblioteca").value;
+        const contenedor = document.getElementById("portadaSeleccionada");
+        const libro = librosBiblioteca.find(item => String(item.id) === String(id));
+
+        if (!libro) {
+            contenedor.innerHTML = "<p>📖 Selecciona un libro para mostrar su portada.</p>";
+            return;
+        }
+
+        contenedor.innerHTML = "";
+
+        if (libro.portada) {
+            const imagen = document.createElement("img");
+            imagen.src = libro.portada;
+            imagen.alt = "Portada de " + libro.titulo;
+            imagen.loading = "lazy";
+
+            imagen.onerror = function() {
+                imagen.remove();
+                const aviso = document.createElement("div");
+                aviso.className = "portada-no-disponible";
+                aviso.textContent = "📖 Portada no disponible";
+                contenedor.prepend(aviso);
+            };
+
+            contenedor.appendChild(imagen);
+        } else {
+            const aviso = document.createElement("div");
+            aviso.className = "portada-no-disponible";
+            aviso.textContent = "📖 Portada no disponible";
+            contenedor.appendChild(aviso);
+        }
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = libro.titulo || "Título no disponible";
+        contenedor.appendChild(titulo);
+
+        const autor = document.createElement("p");
+        autor.textContent = "Autor: " + (libro.autor || "Autor no disponible");
+        contenedor.appendChild(autor);
+
+        const boton = document.createElement("button");
+        boton.className = "boton-leer";
+        boton.textContent = "📖 Leer libro";
+        boton.onclick = () => abrirLector(libro);
+        contenedor.appendChild(boton);
+    }
+
+    // ABRIR LECTOR
+
+    async function abrirLector(libro) {
+        libroActual = libro;
+
+        const lector = document.getElementById("lectorLibro");
+        const contenido = document.getElementById("contenidoLibro");
+
+        document.getElementById("tituloLector").textContent = libro.titulo;
+        document.getElementById("autorLector").textContent =
+            "Autor: " + (libro.autor || "Autor no disponible");
+
+        lector.hidden = false;
+        document.body.style.overflow = "hidden";
+
+        const guardada = localStorage.getItem("progresoLibro_" + libro.id);
+        paginaActual = guardada ? Math.max(1, Number(guardada)) : 1;
+
+        contenido.textContent = "Cargando libro...";
+        contenido.scrollTop = 0;
+
+        tamanoLetra = Number(localStorage.getItem("tamanoLector")) || 19;
+        fondoLector = localStorage.getItem("fondoLector") || "claro";
+        tipografiaLector = localStorage.getItem("tipografiaLector") || "Georgia";
+
+        document.getElementById("tipoLetra").value = tipografiaLector;
+        contenido.style.fontSize = tamanoLetra + "px";
+        contenido.style.fontFamily = tipografiaLector;
+
+        aplicarFondoLector();
+
+        document.getElementById("mensajeLector").textContent = "Abriendo libro...";
+
+        await cargarPagina();
+    }
+
+    // CARGAR PÁGINA
+
+    async function cargarPagina() {
+        if (!libroActual) return;
+
+        const contenido = document.getElementById("contenidoLibro");
+        const numero = document.getElementById("numeroPagina");
+        const anterior = document.getElementById("paginaAnterior");
+        const siguiente = document.getElementById("paginaSiguiente");
+        const mensaje = document.getElementById("mensajeLector");
+
+        contenido.textContent = "Cargando página...";
+        anterior.disabled = true;
+        siguiente.disabled = true;
+
+        try {
+            const respuesta = await fetch(
+                `/api/leer/${encodeURIComponent(libroActual.id)}?pagina=${paginaActual}`
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) throw new Error(datos.error || "No se pudo abrir el libro.");
+
+            paginaActual = datos.pagina;
+            totalPaginas = datos.total_paginas;
+
+            contenido.textContent = datos.contenido;
+            contenido.style.fontSize = tamanoLetra + "px";
+            contenido.style.fontFamily = tipografiaLector;
+
+            aplicarFondoLector();
+
+            document.getElementById("zonaLectura").scrollTop = 0;
+
+            numero.textContent = `Página ${paginaActual} de ${totalPaginas}`;
+            anterior.disabled = paginaActual <= 1;
+            siguiente.disabled = paginaActual >= totalPaginas;
+
+            const porcentaje = totalPaginas > 0
+                ? Math.round((paginaActual / totalPaginas) * 100)
+                : 0;
+
+            document.getElementById("barraProgresoLectura").style.width = porcentaje + "%";
+            document.getElementById("porcentajeLectura").textContent = "Progreso: " + porcentaje + "%";
+            document.getElementById("totalPalabras").textContent =
+                "Palabras: " + (datos.total_palabras ?? "--");
+            document.getElementById("estadoLectura").textContent =
+                porcentaje >= 100 ? "¡Libro terminado!" : "Progreso guardado";
+
+            localStorage.setItem("progresoLibro_" + libroActual.id, paginaActual);
+
+            mensaje.textContent = "Tu progreso se guarda automáticamente.";
+
+        } catch (error) {
+            contenido.textContent = "No se pudo cargar el libro.\n\n" + error.message;
+            numero.textContent = "Error al cargar";
+            mensaje.textContent = "Comprueba que el archivo TXT esté descargado.";
+        }
+    }
+
+    // CAMBIAR PÁGINA
+
+    async function cambiarPagina(direccion) {
+        const nueva = paginaActual + direccion;
+        if (nueva < 1 || nueva > totalPaginas) return;
+        paginaActual = nueva;
+        await cargarPagina();
+    }
+
+    // TAMAÑO DE LETRA
+
+    function cambiarTamano(cambio) {
+        tamanoLetra = Math.max(12, Math.min(32, tamanoLetra + cambio));
+
+        document.getElementById("contenidoLibro").style.fontSize = tamanoLetra + "px";
+        localStorage.setItem("tamanoLector", tamanoLetra);
+    }
+
+    // TIPOGRAFÍA
+
+    function cambiarTipografia() {
+        tipografiaLector = document.getElementById("tipoLetra").value;
+        document.getElementById("contenidoLibro").style.fontFamily = tipografiaLector;
+        localStorage.setItem("tipografiaLector", tipografiaLector);
+    }
+
+    // FONDO
+
+    function cambiarFondo(tipo) {
+        fondoLector = tipo;
+        localStorage.setItem("fondoLector", tipo);
+        aplicarFondoLector();
+    }
+
+    function aplicarFondoLector() {
+        const contenido = document.getElementById("contenidoLibro");
+        contenido.classList.remove("oscuro", "sepia");
+
+        if (fondoLector === "oscuro") contenido.classList.add("oscuro");
+        if (fondoLector === "sepia") contenido.classList.add("sepia");
+    }
+
+    // CERRAR
+
+    function cerrarLector() {
+        document.getElementById("lectorLibro").hidden = true;
+        document.body.style.overflow = "";
+        libroActual = null;
+    }
+
+    // TECLADO
+
+    document.addEventListener("keydown", function(event) {
+        if (!libroActual) return;
+
+        if (event.key === "Escape") cerrarLector();
+        if (event.key === "ArrowRight") cambiarPagina(1);
+        if (event.key === "ArrowLeft") cambiarPagina(-1);
+    });
+
+    // PROCESAMIENTO PYSPARK
+
+    async function procesar() {
+        const mensaje = document.getElementById("mensajeProcesamiento");
+        const boton = document.getElementById("botonProcesar");
+        const carga = document.getElementById("contenedorCarga");
+
+        boton.disabled = true;
+        boton.textContent = "Procesando...";
+        carga.hidden = false;
+        mensaje.textContent = "";
+
+        try {
+            const respuesta = await fetch("/api/procesar", {method: "POST"});
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) throw new Error(datos.error || "Error al procesar libros.");
+
+            mensaje.textContent = datos.mensaje;
+            mensaje.className = "mensaje-exito";
+
+        } catch (error) {
+            mensaje.textContent = "Error: " + error.message;
+            mensaje.className = "mensaje-error";
+
+        } finally {
+            carga.hidden = true;
+            boton.disabled = false;
+            boton.textContent = "Procesar libros";
+        }
+    }
+
+    // PALABRAS REPRESENTATIVAS
+
+    async function buscarPalabras() {
+        const id = document.getElementById("libroPalabras").value;
+        const cantidad = Number(document.getElementById("cantidadPalabras").value);
+        const resultado = document.getElementById("resultadoPalabras");
+
+        if (!id) {
+            resultado.textContent = "Primero descarga libros.";
+            return;
+        }
+
+        if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 100) {
+            resultado.textContent = "Ingresa una cantidad entre 1 y 100.";
+            return;
+        }
+
+        resultado.textContent = "Buscando palabras representativas...";
+
+        try {
+            const respuesta = await fetch("/api/palabras", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id, cantidad})
+            });
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) throw new Error(datos.error || "No se pudieron obtener las palabras.");
+
+            resultado.innerHTML = "";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = "Palabras representativas";
+            resultado.appendChild(titulo);
+
+            datos.palabras.forEach(item => {
+                const fila = document.createElement("div");
+                fila.className = "palabra-item";
+
+                const palabra = document.createElement("strong");
+                palabra.textContent = item.palabra;
+
+                const peso = document.createElement("span");
+                peso.textContent = "Peso: " + Number(item.peso).toFixed(5);
+
+                fila.appendChild(palabra);
+                fila.appendChild(peso);
+                resultado.appendChild(fila);
+            });
+
+            if (datos.palabras.length === 0) {
+                resultado.textContent = "No se encontraron palabras.";
+            }
+
+        } catch (error) {
+            resultado.textContent = "Error: " + error.message;
+        }
+    }
+
+    // RECOMENDACIONES
+
+    async function buscarRecomendaciones() {
+        const id = document.getElementById("libroRecomendacion").value;
+        const cantidad = Number(document.getElementById("cantidadRecomendaciones").value);
+        const resultado = document.getElementById("resultadoRecomendaciones");
+
+        if (!id) {
+            resultado.textContent = "Primero descarga libros.";
+            return;
+        }
+
+        if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 100) {
+            resultado.textContent = "Ingresa una cantidad entre 1 y 100.";
+            return;
+        }
+
+        resultado.innerHTML = "<p>Buscando recomendaciones...</p>";
+
+        try {
+            const respuesta = await fetch("/api/recomendaciones", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id, cantidad})
+            });
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) throw new Error(datos.error || "No se pudieron obtener recomendaciones.");
+
+            resultado.innerHTML = "";
+
+            if (!datos.recomendaciones || datos.recomendaciones.length === 0) {
+                resultado.textContent = "No hay recomendaciones disponibles.";
+                return;
+            }
+
+            datos.recomendaciones.forEach(libro => {
+                const tarjeta = document.createElement("article");
+                tarjeta.className = "resultado-libro";
+
+                if (libro.portada) {
+                    const imagen = document.createElement("img");
+                    imagen.src = libro.portada;
+                    imagen.alt = "Portada de " + libro.titulo;
+                    imagen.className = "portada-recomendacion";
+                    imagen.loading = "lazy";
+                    imagen.onerror = function() { imagen.style.display = "none"; };
+                    tarjeta.appendChild(imagen);
+                }
+
+                const informacion = document.createElement("div");
+                informacion.className = "informacion-recomendacion";
+
+                const titulo = document.createElement("h4");
+                titulo.textContent = libro.titulo;
+
+                const autor = document.createElement("p");
+                autor.textContent = libro.autor || "Autor no disponible";
+
+                const porcentaje = document.createElement("p");
+                porcentaje.textContent =
+                    "Similitud: " + (Number(libro.similitud) * 100).toFixed(2) + "%";
+
+                const nivel = document.createElement("span");
+                nivel.textContent = "Similitud " + libro.nivel;
+                nivel.className = "nivel-similitud " + String(libro.nivel || "").toLowerCase();
+
+                informacion.append(titulo, autor, porcentaje, nivel);
+                tarjeta.appendChild(informacion);
+                resultado.appendChild(tarjeta);
+            });
+
+        } catch (error) {
+            resultado.textContent = "Error: " + error.message;
+        }
+    }
+
+    // TEMA
+
+    function aplicarTema(tema) {
+        const boton = document.getElementById("botonTema");
+
+        if (tema === "oscuro") {
+            document.body.classList.add("modo-oscuro");
+            boton.textContent = "☀️ Modo claro";
+        } else {
+            document.body.classList.remove("modo-oscuro");
+            boton.textContent = "🌙 Modo oscuro";
+        }
+
+        localStorage.setItem("temaBiblioteca", tema);
+    }
+
+    function cambiarTema() {
+        const oscuro = document.body.classList.contains("modo-oscuro");
+        aplicarTema(oscuro ? "claro" : "oscuro");
+    }
+
+    // INICIALIZAR
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const tema = localStorage.getItem("temaBiblioteca") || "claro";
+        aplicarTema(tema);
+        cargarLibros();
+    });
+</script>
+
+</body>
+</html>
