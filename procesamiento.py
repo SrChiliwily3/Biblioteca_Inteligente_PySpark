@@ -1,13 +1,14 @@
+
 import os
 import json
 import string
 import nltk
-import numpy as np
+import math
 
 from nltk.corpus import stopwords
 
 from pyspark.sql import SparkSession
-from pyspark.ml.feature import CountVectorizer, IDF
+
 
 # carpetas
 CARPETA_LIBROS = "libros"
@@ -84,6 +85,39 @@ def calcular_tf(palabras):
         tf[palabra] = cantidad / total_palabras
 
     return tf
+
+
+# calcula el df de cada palabra
+def calcular_df(documentos):
+
+    frecuencia_documental = {}
+
+    for documento in documentos:
+
+        palabras_unicas = set(documento["palabras"])
+
+        for palabra in palabras_unicas:
+
+            if palabra not in frecuencia_documental:
+                frecuencia_documental[palabra] = 0
+
+            frecuencia_documental[palabra] += 1
+
+    return frecuencia_documental
+
+
+# calcula el idf de cada palabra
+def calcular_idf(frecuencia_documental, total_documentos):
+
+    idf = {}
+
+    for palabra, df in frecuencia_documental.items():
+
+        idf[palabra] = math.log(
+            total_documentos / df
+        )
+
+    return idf
 
 
 # lee los libros del catalogo
@@ -209,60 +243,90 @@ def calcular_tfidf():
 
         print("\nCalculando frecuencias de palabras...")
 
-        # cuenta las palabras
-        vectorizador = CountVectorizer(
-            inputCol="palabras",
-            outputCol="frecuencias",
-            minDF=1.0
+        # calcular las frecuencias tf
+        rdd = df.select(
+            "id",
+            "titulo",
+            "palabras"
+        ).rdd
+
+        documentos_rdd = rdd.map(
+            lambda fila: (
+                fila["id"],
+                fila["titulo"],
+                calcular_tf(fila["palabras"])
+            )
+        ).cache()
+
+        # calcular las frecuencias df
+        frecuencia_documental = (
+            documentos_rdd
+            .flatMap(
+                lambda fila: fila[2].keys()
+            )
+            .map(
+                lambda palabra: (palabra, 1)
+            )
+            .reduceByKey(
+                lambda a, b: a + b
+            )
+            .collectAsMap()
         )
-
-        modelo_vectorizador = vectorizador.fit(df)
-
-        df_frecuencias = modelo_vectorizador.transform(df)
 
         print("Calculando pesos TF-IDF...")
 
-        # calcula el idf
-        calculador_idf = IDF(
-            inputCol="frecuencias",
-            outputCol="tfidf"
+        # calcular el idf
+        total_documentos = documentos_rdd.count()
+
+        idf = calcular_idf(
+            frecuencia_documental,
+            total_documentos
         )
 
-        modelo_idf = calculador_idf.fit(df_frecuencias)
+        # calcular los vectores tf-idf
+        vocabulario = sorted(frecuencia_documental.keys())
 
-        df_resultado = modelo_idf.transform(df_frecuencias)
+        idf_broadcast = spark.sparkContext.broadcast(idf)
 
-        vocabulario = modelo_vectorizador.vocabulary
+        vectores_rdd = documentos_rdd.map(
+            lambda fila: (
+                fila[0],
+                fila[1],
+                {
+                    palabra: valor * idf_broadcast.value[palabra]
+                    for palabra, valor in fila[2].items()
+                }
+            )
+        )
+
+        vectores = vectores_rdd.collect()
 
         # sacar los vectores
-        resultados = df_resultado.select(
-            "id",
-            "titulo",
-            "tfidf"
-        ).collect()
+        resultados = []
 
-        vectores = []
+        for id_libro, titulo, vector in vectores:
 
-        for fila in resultados:
+            valores = [
+                vector.get(palabra, 0.0)
+                for palabra in vocabulario
+            ]
 
-            vector = fila["tfidf"].toArray()
-
-            vectores.append({
-                "id": fila["id"],
-                "titulo": fila["titulo"],
-                "vector": vector
+            resultados.append({
+                "id": id_libro,
+                "titulo": titulo,
+                "vector": valores
             })
 
         # guardar los vectores
         datos_vectores = []
 
-        for libro in vectores:
+        for libro in resultados:
 
             datos_vectores.append({
                 "id": libro["id"],
                 "titulo": libro["titulo"],
                 "palabras": vocabulario,
-                "valores": libro["vector"].tolist()
+                "valores": libro["vector"]
             })
 
         archivo_vectores = os.path.join(
@@ -287,26 +351,50 @@ def calcular_tfidf():
         # similitud coseno
         print("\nCalculando matriz de similitud...")
 
-        matriz = np.array([
+        matriz = [
             libro["vector"]
-            for libro in vectores
-        ])
+            for libro in resultados
+        ]
 
-        normas = np.linalg.norm(matriz, axis=1)
+        normas = []
 
-        denominador = np.outer(normas, normas)
+        for vector in matriz:
 
-        matriz_similitud = np.divide(
-            matriz @ matriz.T,
-            denominador,
-            out=np.zeros_like(denominador),
-            where=denominador != 0
-        )
+            suma = 0
+
+            for valor in vector:
+                suma += valor ** 2
+
+            normas.append(math.sqrt(suma))
+
+        matriz_similitud = []
+
+        for i, vector in enumerate(matriz):
+
+            fila_similitud = []
+
+            for j, otro_vector in enumerate(matriz):
+
+                producto = 0
+
+                for k in range(len(vector)):
+                    producto += vector[k] * otro_vector[k]
+
+                denominador = normas[i] * normas[j]
+
+                if denominador != 0:
+                    similitud = producto / denominador
+                else:
+                    similitud = 0
+
+                fila_similitud.append(similitud)
+
+            matriz_similitud.append(fila_similitud)
 
         # guardar la matriz
         matriz_json = []
 
-        for i, libro in enumerate(vectores):
+        for i, libro in enumerate(resultados):
 
             fila = {
                 "id": libro["id"],
@@ -314,7 +402,7 @@ def calcular_tfidf():
                 "similitudes": []
             }
 
-            for j, otro_libro in enumerate(vectores):
+            for j, otro_libro in enumerate(resultados):
 
                 fila["similitudes"].append({
                     "id": otro_libro["id"],
@@ -348,7 +436,7 @@ def calcular_tfidf():
         print("PROCESAMIENTO FINALIZADO")
         print("================================")
 
-        print("Libros procesados:", len(vectores))
+        print("Libros procesados:", len(resultados))
         print("Palabras en vocabulario:", len(vocabulario))
 
         print("Vectores guardados en:")
@@ -357,9 +445,13 @@ def calcular_tfidf():
         print("Matriz guardada en:")
         print(archivo_similitudes)
 
+        documentos_rdd.unpersist()
+        idf_broadcast.destroy()
+
     finally:
         spark.stop()
 
 
 if __name__ == "__main__":
     calcular_tfidf()
+    
