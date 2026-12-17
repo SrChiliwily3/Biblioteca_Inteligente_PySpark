@@ -19,6 +19,7 @@ HEADERS = {
 }
 
 
+# Obtener libros populares
 def obtener_libros_populares():
 
     respuesta = requests.get(
@@ -66,7 +67,11 @@ def obtener_libros_populares():
     return libros
 
 
-def obtener_autor(identificador):
+# Obtener autor
+def obtener_autor(identificador, cancelar_evento=None):
+
+    if cancelar_evento and cancelar_evento.is_set():
+        return "Autor no disponible"
 
     url = f"https://www.gutenberg.org/ebooks/{identificador}"
 
@@ -79,6 +84,9 @@ def obtener_autor(identificador):
         )
 
         respuesta.raise_for_status()
+
+        if cancelar_evento and cancelar_evento.is_set():
+            return "Autor no disponible"
 
         sopa = BeautifulSoup(respuesta.text, "html.parser")
 
@@ -97,6 +105,7 @@ def obtener_autor(identificador):
         return "Autor no disponible"
 
 
+# Descargar portada
 def descargar_portada(identificador, cancelar_evento=None):
 
     os.makedirs(CARPETA_PORTADAS, exist_ok=True)
@@ -108,7 +117,6 @@ def descargar_portada(identificador, cancelar_evento=None):
         nombre_archivo
     )
 
-    # Si la portada ya existe, conservarla
     if os.path.exists(destino) and os.path.getsize(destino) > 100:
         return f"/static/portadas/{nombre_archivo}"
 
@@ -133,7 +141,6 @@ def descargar_portada(identificador, cancelar_evento=None):
 
         contenido = respuesta.content
 
-        # Comprobar que la respuesta sea una imagen JPEG
         if not contenido.startswith(b"\xff\xd8\xff"):
             return None
 
@@ -150,6 +157,7 @@ def descargar_portada(identificador, cancelar_evento=None):
         return None
 
 
+# Buscar TXT
 def buscar_txt(identificador, cancelar_evento=None):
 
     opciones = [
@@ -202,6 +210,7 @@ def buscar_txt(identificador, cancelar_evento=None):
     return None
 
 
+# Guardar catálogo
 def guardar_catalogo(descargados):
 
     os.makedirs(CARPETA_LIBROS, exist_ok=True)
@@ -216,13 +225,8 @@ def guardar_catalogo(descargados):
         )
 
 
+# Descargar libros
 def descargar_libros(cantidad=None, cancelar_evento=None):
-    """
-    Descarga libros populares de Gutenberg.
-
-    Conserva los TXT existentes, descarga sus portadas
-    y permite cancelar la operación.
-    """
 
     if cantidad is not None:
 
@@ -262,10 +266,15 @@ def descargar_libros(cantidad=None, cancelar_evento=None):
             nombre_archivo
         )
 
-        # Obtener el autor
-        libro["autor"] = obtener_autor(identificador)
+        libro["autor"] = obtener_autor(
+            identificador,
+            cancelar_evento
+        )
 
-        # Descargar la portada o conservar la existente
+        if cancelar_evento and cancelar_evento.is_set():
+            cancelada = True
+            break
+
         libro["portada"] = descargar_portada(
             identificador,
             cancelar_evento
@@ -275,7 +284,6 @@ def descargar_libros(cantidad=None, cancelar_evento=None):
             cancelada = True
             break
 
-        # Si el TXT ya existe, no volver a descargarlo
         if os.path.exists(destino) and os.path.getsize(destino) > 100:
 
             print("Libro ya existente:", libro["titulo"])
@@ -313,7 +321,6 @@ def descargar_libros(cantidad=None, cancelar_evento=None):
         print("Descargado correctamente.")
         print("Libros disponibles:", len(descargados))
 
-    # Guardar los libros completados incluso si se cancela
     guardar_catalogo(descargados)
 
     print("\nDESCARGA FINALIZADA")
@@ -330,6 +337,7 @@ def descargar_libros(cantidad=None, cancelar_evento=None):
     }
 
 
+# Ejecutar programa
 if __name__ == "__main__":
 
     resultado = descargar_libros()
