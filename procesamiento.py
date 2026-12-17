@@ -1,20 +1,15 @@
-
 import os
 import json
 import string
-import numpy as np
 import nltk
+import numpy as np
 
 from nltk.corpus import stopwords
 
 from pyspark.sql import SparkSession
 from pyspark.ml.feature import CountVectorizer, IDF
 
-
-# ==============================
-# CONFIGURACIÓN DE CARPETAS
-# ==============================
-
+# carpetas
 CARPETA_LIBROS = "libros"
 CARPETA_VECTORES = "resultados/vectores"
 CARPETA_SIMILITUDES = "resultados/similitudes"
@@ -25,10 +20,7 @@ ARCHIVO_CATALOGO = os.path.join(
 )
 
 
-# ==============================
-# CREAR SESIÓN PYSPARK
-# ==============================
-
+# crea la sesion de spark
 def crear_spark():
 
     spark = (
@@ -46,21 +38,18 @@ def crear_spark():
     return spark
 
 
-# ==============================
-# LIMPIAR TEXTO
-# ==============================
-
+# limpia el texto del libro
 def limpiar_texto(texto, palabras_vacias):
 
     texto = texto.lower()
 
-    # Eliminar signos de puntuación
+    # quitar signos
     tabla = str.maketrans("", "", string.punctuation)
     texto = texto.translate(tabla)
 
     palabras = texto.split()
 
-    # Eliminar números y stopwords
+    # quitar numeros y stopwords
     palabras_limpias = [
         palabra
         for palabra in palabras
@@ -71,10 +60,33 @@ def limpiar_texto(texto, palabras_vacias):
     return palabras_limpias
 
 
-# ==============================
-# CARGAR LIBROS
-# ==============================
+# calcula el tf de cada palabra
+def calcular_tf(palabras):
 
+    frecuencias = {}
+
+    total_palabras = len(palabras)
+
+    if total_palabras == 0:
+        return {}
+
+    for palabra in palabras:
+
+        if palabra not in frecuencias:
+            frecuencias[palabra] = 0
+
+        frecuencias[palabra] += 1
+
+    tf = {}
+
+    for palabra, cantidad in frecuencias.items():
+
+        tf[palabra] = cantidad / total_palabras
+
+    return tf
+
+
+# lee los libros del catalogo
 def cargar_libros():
 
     if not os.path.exists(ARCHIVO_CATALOGO):
@@ -121,16 +133,13 @@ def cargar_libros():
     return libros
 
 
-# ==============================
-# CALCULAR TF-IDF Y SIMILITUD
-# ==============================
-
+# calcula tf-idf y la similitud entre libros
 def calcular_tfidf():
 
     os.makedirs(CARPETA_VECTORES, exist_ok=True)
     os.makedirs(CARPETA_SIMILITUDES, exist_ok=True)
 
-    # Obtener stopwords en inglés
+    # stopwords en ingles
     try:
         palabras_vacias = set(stopwords.words("english"))
 
@@ -138,7 +147,6 @@ def calcular_tfidf():
         nltk.download("stopwords")
         palabras_vacias = set(stopwords.words("english"))
 
-    # Cargar todos los libros disponibles
     libros = cargar_libros()
 
     if len(libros) < 2:
@@ -148,7 +156,7 @@ def calcular_tfidf():
 
     print("\nLibros encontrados:", len(libros))
 
-    # Limpiar textos
+    # limpiar los textos
     documentos = []
 
     for i, libro in enumerate(libros, start=1):
@@ -180,12 +188,11 @@ def calcular_tfidf():
 
     print("\nLibros preparados:", len(documentos))
 
-    # Crear Spark
     spark = crear_spark()
 
     try:
 
-        # Crear DataFrame
+        # crear el dataframe
         datos = [
             (
                 libro["id"],
@@ -202,7 +209,7 @@ def calcular_tfidf():
 
         print("\nCalculando frecuencias de palabras...")
 
-        # CountVectorizer
+        # cuenta las palabras
         vectorizador = CountVectorizer(
             inputCol="palabras",
             outputCol="frecuencias",
@@ -215,7 +222,7 @@ def calcular_tfidf():
 
         print("Calculando pesos TF-IDF...")
 
-        # IDF
+        # calcula el idf
         calculador_idf = IDF(
             inputCol="frecuencias",
             outputCol="tfidf"
@@ -225,10 +232,9 @@ def calcular_tfidf():
 
         df_resultado = modelo_idf.transform(df_frecuencias)
 
-        # Vocabulario
         vocabulario = modelo_vectorizador.vocabulary
 
-        # Obtener vectores
+        # sacar los vectores
         resultados = df_resultado.select(
             "id",
             "titulo",
@@ -247,7 +253,7 @@ def calcular_tfidf():
                 "vector": vector
             })
 
-        # Guardar vectores TF-IDF
+        # guardar los vectores
         datos_vectores = []
 
         for libro in vectores:
@@ -278,10 +284,7 @@ def calcular_tfidf():
 
         print("Vectores TF-IDF guardados correctamente.")
 
-        # ==============================
-        # MATRIZ DE SIMILITUD COSENO
-        # ==============================
-
+        # similitud coseno
         print("\nCalculando matriz de similitud...")
 
         matriz = np.array([
@@ -300,7 +303,7 @@ def calcular_tfidf():
             where=denominador != 0
         )
 
-        # Guardar matriz
+        # guardar la matriz
         matriz_json = []
 
         for i, libro in enumerate(vectores):
@@ -340,7 +343,7 @@ def calcular_tfidf():
                 ensure_ascii=False
             )
 
-        # Resultados
+        # mostrar resultados
         print("\n================================")
         print("PROCESAMIENTO FINALIZADO")
         print("================================")
@@ -357,10 +360,6 @@ def calcular_tfidf():
     finally:
         spark.stop()
 
-
-# ==============================
-# EJECUTAR PROCESAMIENTO
-# ==============================
 
 if __name__ == "__main__":
     calcular_tfidf()
