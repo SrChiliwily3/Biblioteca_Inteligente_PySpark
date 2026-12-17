@@ -6,7 +6,7 @@ ARCHIVO_VECTORES = "resultados/vectores/vectores_tfidf.json"
 ARCHIVO_SIMILITUDES = "resultados/similitudes/matriz_similitud.json"
 
 
-# Cargar vectores TF-IDF
+# Cargar vectores
 def cargar_vectores():
 
     with open(
@@ -18,7 +18,7 @@ def cargar_vectores():
         return json.load(archivo)
 
 
-# Cargar matriz de similitud
+# Cargar similitudes
 def cargar_similitudes():
 
     with open(
@@ -30,7 +30,7 @@ def cargar_similitudes():
         return json.load(archivo)
 
 
-# Obtener palabras representativas
+# Obtener palabras
 def obtener_palabras_representativas(id_libro, cantidad=10):
 
     libros = cargar_vectores()
@@ -55,7 +55,7 @@ def obtener_palabras_representativas(id_libro, cantidad=10):
     return resultados[:cantidad]
 
 
-# Clasificar nivel de similitud
+# Clasificar similitud
 def clasificar_similitud(similitud):
 
     porcentaje = similitud * 100
@@ -99,7 +99,6 @@ def recomendar_libros(id_libro, cantidad=5):
             "nivel": clasificar_similitud(similitud)
         })
 
-    # Ordenar de mayor a menor similitud
     recomendaciones.sort(
         key=lambda x: x["similitud"],
         reverse=True
@@ -108,7 +107,7 @@ def recomendar_libros(id_libro, cantidad=5):
     return recomendaciones[:cantidad]
 
 
-# Obtener catálogo de libros
+# Obtener catálogo
 def obtener_catalogo():
 
     ruta = "libros/catalogo.json"
@@ -122,7 +121,7 @@ def obtener_catalogo():
         return json.load(archivo)
 
 
-# Ejecutar desde la terminal
+# Ejecutar programa
 if __name__ == "__main__":
 
     catalogo = obtener_catalogo()
