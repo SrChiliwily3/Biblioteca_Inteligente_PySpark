@@ -1,6 +1,6 @@
 
 import json
-import os
+
 
 ARCHIVO_VECTORES = "resultados/vectores/vectores_tfidf.json"
 ARCHIVO_SIMILITUDES = "resultados/similitudes/matriz_similitud.json"
@@ -9,24 +9,14 @@ ARCHIVO_SIMILITUDES = "resultados/similitudes/matriz_similitud.json"
 # Cargar vectores
 def cargar_vectores():
 
-    with open(
-        ARCHIVO_VECTORES,
-        "r",
-        encoding="utf-8"
-    ) as archivo:
-
+    with open(ARCHIVO_VECTORES, "r", encoding="utf-8") as archivo:
         return json.load(archivo)
 
 
 # Cargar similitudes
 def cargar_similitudes():
 
-    with open(
-        ARCHIVO_SIMILITUDES,
-        "r",
-        encoding="utf-8"
-    ) as archivo:
-
+    with open(ARCHIVO_SIMILITUDES, "r", encoding="utf-8") as archivo:
         return json.load(archivo)
 
 
@@ -35,10 +25,12 @@ def obtener_palabras_representativas(id_libro, cantidad=10):
 
     libros = cargar_vectores()
 
-    libro = next(
-        (l for l in libros if str(l["id"]) == str(id_libro)),
-        None
-    )
+    libro = None
+
+    for l in libros:
+        if str(l["id"]) == str(id_libro):
+            libro = l
+            break
 
     if libro is None:
         raise ValueError("No se encontró el libro seleccionado.")
@@ -46,11 +38,12 @@ def obtener_palabras_representativas(id_libro, cantidad=10):
     palabras = libro["palabras"]
     valores = libro["valores"]
 
-    resultados = sorted(
-        zip(palabras, valores),
-        key=lambda x: x[1],
-        reverse=True
-    )
+    resultados = []
+
+    for i in range(len(palabras)):
+        resultados.append((palabras[i], valores[i]))
+
+    resultados.sort(key=lambda x: x[1], reverse=True)
 
     return resultados[:cantidad]
 
@@ -75,10 +68,12 @@ def recomendar_libros(id_libro, cantidad=5):
 
     matriz = cargar_similitudes()
 
-    libro = next(
-        (l for l in matriz if str(l["id"]) == str(id_libro)),
-        None
-    )
+    libro = None
+
+    for l in matriz:
+        if str(l["id"]) == str(id_libro):
+            libro = l
+            break
 
     if libro is None:
         raise ValueError("No se encontró el libro seleccionado.")
@@ -112,12 +107,7 @@ def obtener_catalogo():
 
     ruta = "libros/catalogo.json"
 
-    with open(
-        ruta,
-        "r",
-        encoding="utf-8"
-    ) as archivo:
-
+    with open(ruta, "r", encoding="utf-8") as archivo:
         return json.load(archivo)
 
 
