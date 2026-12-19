@@ -2,10 +2,7 @@
 import os
 import json
 import string
-import nltk
 import math
-
-from nltk.corpus import stopwords
 
 from pyspark.sql import SparkSession
 
@@ -19,6 +16,37 @@ ARCHIVO_CATALOGO = os.path.join(
     CARPETA_LIBROS,
     "catalogo.json"
 )
+
+
+# palabras vacias de los libros
+PALABRAS_VACIAS = {
+    "the", "a", "an", "is", "are", "was", "were",
+    "be", "been", "being", "and", "or", "but",
+    "of", "in", "on", "at", "to", "for", "from",
+    "with", "by", "about", "as", "it", "its",
+    "this", "that", "these", "those", "he", "she",
+    "they", "we", "you", "i", "me", "my", "his",
+    "her", "their", "our", "your", "not", "no",
+    "do", "does", "did", "have", "has", "had",
+    "what", "which", "who", "when", "where", "how",
+    "if", "then", "than", "so", "too", "very",
+    "can", "could", "would", "should", "will",
+    "shall", "may", "might", "must", "also",
+    "there", "here", "some", "any", "all", "each",
+    "every", "both", "few", "many", "much", "more",
+    "most", "other", "another", "such", "only",
+    "own", "same", "again", "once", "while",
+    "because", "before", "after", "above", "below",
+    "between", "under", "over", "into", "through",
+    "during", "without", "within", "against",
+    "until", "upon", "off", "out", "up", "down",
+    "am", "been", "being", "does", "doing",
+    "did", "done", "having", "has", "had",
+    "him", "himself", "herself", "itself",
+    "themselves", "ourselves", "yourself",
+    "yourselves", "myself", "themselves",
+    "one", "two", "three", "four", "five"
+}
 
 
 # crea la sesion de spark
@@ -40,7 +68,7 @@ def crear_spark():
 
 
 # limpia el texto del libro
-def limpiar_texto(texto, palabras_vacias):
+def limpiar_texto(texto):
 
     texto = texto.lower()
 
@@ -50,12 +78,12 @@ def limpiar_texto(texto, palabras_vacias):
 
     palabras = texto.split()
 
-    # quitar numeros y stopwords
+    # quitar numeros y palabras vacias
     palabras_limpias = [
         palabra
         for palabra in palabras
         if palabra.isalpha()
-        and palabra not in palabras_vacias
+        and palabra not in PALABRAS_VACIAS
     ]
 
     return palabras_limpias
@@ -120,36 +148,6 @@ def calcular_idf(frecuencia_documental, total_documentos):
     return idf
 
 
-# calcula la similitud coseno
-def calcular_similitud_coseno(vector1, vector2):
-
-    producto = 0
-
-    for palabra, valor in vector1.items():
-        producto += valor * vector2.get(palabra, 0)
-
-    norma1 = 0
-
-    for valor in vector1.values():
-        norma1 += valor ** 2
-
-    norma1 = math.sqrt(norma1)
-
-    norma2 = 0
-
-    for valor in vector2.values():
-        norma2 += valor ** 2
-
-    norma2 = math.sqrt(norma2)
-
-    denominador = norma1 * norma2
-
-    if denominador == 0:
-        return 0
-
-    return producto / denominador
-
-
 # lee los libros del catalogo
 def cargar_libros():
 
@@ -203,14 +201,6 @@ def calcular_tfidf():
     os.makedirs(CARPETA_VECTORES, exist_ok=True)
     os.makedirs(CARPETA_SIMILITUDES, exist_ok=True)
 
-    # stopwords en ingles
-    try:
-        palabras_vacias = set(stopwords.words("english"))
-
-    except LookupError:
-        nltk.download("stopwords")
-        palabras_vacias = set(stopwords.words("english"))
-
     libros = cargar_libros()
 
     if len(libros) < 2:
@@ -230,10 +220,7 @@ def calcular_tfidf():
             f"{libro['titulo']}"
         )
 
-        palabras = limpiar_texto(
-            libro["texto"],
-            palabras_vacias
-        )
+        palabras = limpiar_texto(libro["texto"])
 
         if not palabras:
             print("Libro sin palabras útiles. Se omite.")
@@ -251,6 +238,11 @@ def calcular_tfidf():
         )
 
     print("\nLibros preparados:", len(documentos))
+
+    # calcular las frecuencias df
+    frecuencia_documental = calcular_df(documentos)
+
+    total_documentos = len(documentos)
 
     spark = crear_spark()
 
@@ -288,14 +280,9 @@ def calcular_tfidf():
             )
         ).cache()
 
-        # calcular las frecuencias df
-        frecuencia_documental = calcular_df(documentos)
-
         print("Calculando pesos TF-IDF...")
 
         # calcular el idf
-        total_documentos = len(documentos)
-
         idf = calcular_idf(
             frecuencia_documental,
             total_documentos
@@ -369,53 +356,68 @@ def calcular_tfidf():
         # similitud coseno
         print("\nCalculando matriz de similitud...")
 
-        vectores_rdd = spark.sparkContext.parallelize(vectores)
+        matriz = [
+            libro["vector"]
+            for libro in resultados
+        ]
 
-        pares_rdd = vectores_rdd.cartesian(vectores_rdd)
+        normas = []
 
-        similitudes_rdd = pares_rdd.map(
-            lambda par: (
-                par[0][0],
-                par[0][1],
-                par[1][0],
-                par[1][1],
-                calcular_similitud_coseno(
-                    par[0][2],
-                    par[1][2]
-                )
-            )
-        )
+        for vector in matriz:
 
-        similitudes = similitudes_rdd.collect()
+            suma = 0
+
+            for valor in vector:
+                suma += valor ** 2
+
+            normas.append(math.sqrt(suma))
+
+        matriz_similitud = []
+
+        for i, vector in enumerate(matriz):
+
+            fila_similitud = []
+
+            for j, otro_vector in enumerate(matriz):
+
+                producto = 0
+
+                for k in range(len(vector)):
+                    producto += vector[k] * otro_vector[k]
+
+                denominador = normas[i] * normas[j]
+
+                if denominador != 0:
+                    similitud = producto / denominador
+                else:
+                    similitud = 0
+
+                fila_similitud.append(similitud)
+
+            matriz_similitud.append(fila_similitud)
 
         # guardar la matriz
         matriz_json = []
 
-        for id_libro, titulo, id_otro, titulo_otro, similitud in similitudes:
+        for i, libro in enumerate(resultados):
 
-            fila = None
+            fila = {
+                "id": libro["id"],
+                "titulo": libro["titulo"],
+                "similitudes": []
+            }
 
-            for libro in matriz_json:
+            for j, otro_libro in enumerate(resultados):
 
-                if libro["id"] == id_libro:
-                    fila = libro
-                    break
+                fila["similitudes"].append({
+                    "id": otro_libro["id"],
+                    "titulo": otro_libro["titulo"],
+                    "similitud": float(
+                        matriz_similitud[i][j]
+                    )
+                })
 
-            if fila is None:
-
-                fila = {
-                    "id": id_libro,
-                    "titulo": titulo,
-                    "similitudes": []
-                }
-
-                matriz_json.append(fila)
-
-            fila["similitudes"].append({
-                "id": id_otro,
-                "titulo": titulo_otro,
-                "similitud": float(similitud)
-            })
+            matriz_json.append(fila)
 
         archivo_similitudes = os.path.join(
             CARPETA_SIMILITUDES,
