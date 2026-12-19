@@ -120,6 +120,36 @@ def calcular_idf(frecuencia_documental, total_documentos):
     return idf
 
 
+# calcula la similitud coseno
+def calcular_similitud_coseno(vector1, vector2):
+
+    producto = 0
+
+    for palabra, valor in vector1.items():
+        producto += valor * vector2.get(palabra, 0)
+
+    norma1 = 0
+
+    for valor in vector1.values():
+        norma1 += valor ** 2
+
+    norma1 = math.sqrt(norma1)
+
+    norma2 = 0
+
+    for valor in vector2.values():
+        norma2 += valor ** 2
+
+    norma2 = math.sqrt(norma2)
+
+    denominador = norma1 * norma2
+
+    if denominador == 0:
+        return 0
+
+    return producto / denominador
+
+
 # lee los libros del catalogo
 def cargar_libros():
 
@@ -259,24 +289,12 @@ def calcular_tfidf():
         ).cache()
 
         # calcular las frecuencias df
-        frecuencia_documental = (
-            documentos_rdd
-            .flatMap(
-                lambda fila: fila[2].keys()
-            )
-            .map(
-                lambda palabra: (palabra, 1)
-            )
-            .reduceByKey(
-                lambda a, b: a + b
-            )
-            .collectAsMap()
-        )
+        frecuencia_documental = calcular_df(documentos)
 
         print("Calculando pesos TF-IDF...")
 
         # calcular el idf
-        total_documentos = documentos_rdd.count()
+        total_documentos = len(documentos)
 
         idf = calcular_idf(
             frecuencia_documental,
@@ -351,68 +369,53 @@ def calcular_tfidf():
         # similitud coseno
         print("\nCalculando matriz de similitud...")
 
-        matriz = [
-            libro["vector"]
-            for libro in resultados
-        ]
+        vectores_rdd = spark.sparkContext.parallelize(vectores)
 
-        normas = []
+        pares_rdd = vectores_rdd.cartesian(vectores_rdd)
 
-        for vector in matriz:
+        similitudes_rdd = pares_rdd.map(
+            lambda par: (
+                par[0][0],
+                par[0][1],
+                par[1][0],
+                par[1][1],
+                calcular_similitud_coseno(
+                    par[0][2],
+                    par[1][2]
+                )
+            )
+        )
 
-            suma = 0
-
-            for valor in vector:
-                suma += valor ** 2
-
-            normas.append(math.sqrt(suma))
-
-        matriz_similitud = []
-
-        for i, vector in enumerate(matriz):
-
-            fila_similitud = []
-
-            for j, otro_vector in enumerate(matriz):
-
-                producto = 0
-
-                for k in range(len(vector)):
-                    producto += vector[k] * otro_vector[k]
-
-                denominador = normas[i] * normas[j]
-
-                if denominador != 0:
-                    similitud = producto / denominador
-                else:
-                    similitud = 0
-
-                fila_similitud.append(similitud)
-
-            matriz_similitud.append(fila_similitud)
+        similitudes = similitudes_rdd.collect()
 
         # guardar la matriz
         matriz_json = []
 
-        for i, libro in enumerate(resultados):
+        for id_libro, titulo, id_otro, titulo_otro, similitud in similitudes:
 
-            fila = {
-                "id": libro["id"],
-                "titulo": libro["titulo"],
-                "similitudes": []
-            }
+            fila = None
 
-            for j, otro_libro in enumerate(resultados):
+            for libro in matriz_json:
 
-                fila["similitudes"].append({
-                    "id": otro_libro["id"],
-                    "titulo": otro_libro["titulo"],
-                    "similitud": float(
-                        matriz_similitud[i][j]
-                    )
-                })
+                if libro["id"] == id_libro:
+                    fila = libro
+                    break
 
-            matriz_json.append(fila)
+            if fila is None:
+
+                fila = {
+                    "id": id_libro,
+                    "titulo": titulo,
+                    "similitudes": []
+                }
+
+                matriz_json.append(fila)
+
+            fila["similitudes"].append({
+                "id": id_otro,
+                "titulo": titulo_otro,
+                "similitud": float(similitud)
+            })
 
         archivo_similitudes = os.path.join(
             CARPETA_SIMILITUDES,
@@ -454,4 +457,3 @@ def calcular_tfidf():
 
 if __name__ == "__main__":
     calcular_tfidf()
-    
