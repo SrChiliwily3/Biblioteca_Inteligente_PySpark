@@ -8,7 +8,6 @@ import threading
 from descargar import descargar_libros
 from procesamiento import calcular_tfidf
 from recomendaciones import (
-    obtener_catalogo,
     obtener_palabras_representativas,
     recomendar_libros
 )
@@ -16,18 +15,16 @@ from recomendaciones import (
 app = Flask(__name__)
 
 
-# =====================================
-# CONTROL DE DESCARGAS
-# =====================================
+# Control de tareas
 
 evento_cancelacion = threading.Event()
 bloqueo_descarga = threading.Lock()
+
 descarga_activa = False
+procesamiento_activo = False
 
 
-# =====================================
-# FUNCIONES AUXILIARES
-# =====================================
+# Funciones auxiliares
 
 def cargar_catalogo_completo():
 
@@ -108,9 +105,7 @@ def agregar_portadas_recomendaciones(recomendaciones):
     return resultado
 
 
-# =====================================
-# PÁGINA PRINCIPAL
-# =====================================
+# Página principal
 
 @app.route("/")
 def inicio():
@@ -118,9 +113,7 @@ def inicio():
     return render_template("index.html")
 
 
-# =====================================
-# OBTENER LIBROS DISPONIBLES
-# =====================================
+# Libros disponibles
 
 @app.route("/api/libros", methods=["GET"])
 def libros_disponibles():
@@ -138,35 +131,29 @@ def libros_disponibles():
         }), 500
 
 
-# =====================================
-# LECTOR DE LIBROS
-# =====================================
+# Leer libros
 
 @app.route("/api/leer/<int:identificador>", methods=["GET"])
 def leer_libro(identificador):
 
     try:
 
-        # Obtener la ubicación del proyecto
         carpeta_proyecto = os.path.dirname(
             os.path.abspath(__file__)
         )
 
-        # Ubicar el archivo TXT
         ruta = os.path.join(
             carpeta_proyecto,
             "libros",
             f"{identificador}.txt"
         )
 
-        # Comprobar que el libro existe
         if not os.path.isfile(ruta):
 
             return jsonify({
                 "error": "El libro no está disponible o no ha sido descargado."
             }), 404
 
-        # Obtener la página solicitada
         try:
 
             pagina = int(
@@ -179,7 +166,6 @@ def leer_libro(identificador):
 
         pagina = max(1, pagina)
 
-        # Leer el contenido del libro
         with open(
             ruta,
             "r",
@@ -189,10 +175,8 @@ def leer_libro(identificador):
 
             contenido = archivo.read()
 
-        # Separar el contenido en palabras
         palabras = contenido.split()
 
-        # Configuración de páginas
         palabras_por_pagina = 500
 
         total_paginas = max(
@@ -202,13 +186,11 @@ def leer_libro(identificador):
             ) // palabras_por_pagina
         )
 
-        # Evitar solicitar una página inexistente
         pagina = min(
             pagina,
             total_paginas
         )
 
-        # Obtener las palabras correspondientes
         inicio = (pagina - 1) * palabras_por_pagina
 
         fin = inicio + palabras_por_pagina
@@ -238,9 +220,7 @@ def leer_libro(identificador):
         }), 500
 
 
-# =====================================
-# DESCARGAR LIBROS DE GUTENBERG
-# =====================================
+# Descargar libros
 
 @app.route("/api/descargar", methods=["POST"])
 def descargar():
@@ -269,13 +249,18 @@ def descargar():
                     "La cantidad debe estar entre 1 y 100."
                 )
 
-        # Comprobar si ya existe una descarga activa
         with bloqueo_descarga:
 
             if descarga_activa:
 
                 return jsonify({
                     "error": "Ya existe una descarga en ejecución."
+                }), 409
+
+            if procesamiento_activo:
+
+                return jsonify({
+                    "error": "No se pueden descargar libros mientras se procesan."
                 }), 409
 
             descarga_activa = True
@@ -289,7 +274,6 @@ def descargar():
                 cancelar_evento=evento_cancelacion
             )
 
-            # Respuesta si se canceló
             if resultado["cancelada"]:
 
                 return jsonify({
@@ -307,7 +291,6 @@ def descargar():
 
                 })
 
-            # Respuesta si terminó correctamente
             return jsonify({
 
                 "mensaje": "Descarga finalizada correctamente",
@@ -335,9 +318,7 @@ def descargar():
         }), 400
 
 
-# =====================================
-# CANCELAR DESCARGA
-# =====================================
+# Cancelar descarga
 
 @app.route("/api/cancelar-descarga", methods=["POST"])
 def cancelar_descarga():
@@ -357,12 +338,28 @@ def cancelar_descarga():
     })
 
 
-# =====================================
-# PROCESAMIENTO CON PYSPARK
-# =====================================
+# Procesar libros
 
 @app.route("/api/procesar", methods=["POST"])
 def procesar():
+
+    global procesamiento_activo
+
+    with bloqueo_descarga:
+
+        if descarga_activa:
+
+            return jsonify({
+                "error": "No se pueden procesar los libros mientras hay una descarga activa."
+            }), 409
+
+        if procesamiento_activo:
+
+            return jsonify({
+                "error": "Ya existe un procesamiento en ejecución."
+            }), 409
+
+        procesamiento_activo = True
 
     try:
 
@@ -378,10 +375,14 @@ def procesar():
             "error": str(error)
         }), 500
 
+    finally:
 
-# =====================================
-# PALABRAS REPRESENTATIVAS
-# =====================================
+        with bloqueo_descarga:
+
+            procesamiento_activo = False
+
+
+# Palabras representativas
 
 @app.route("/api/palabras", methods=["POST"])
 def palabras():
@@ -429,9 +430,7 @@ def palabras():
         }), 400
 
 
-# =====================================
-# RECOMENDACIONES DE LIBROS
-# =====================================
+# Recomendaciones
 
 @app.route("/api/recomendaciones", methods=["POST"])
 def recomendaciones():
@@ -457,7 +456,6 @@ def recomendaciones():
             cantidad
         )
 
-        # Agregar portada y autor
         resultado = agregar_portadas_recomendaciones(
             resultado
         )
@@ -475,9 +473,7 @@ def recomendaciones():
         }), 400
 
 
-# =====================================
-# ESTADÍSTICAS GENERALES
-# =====================================
+# Estadísticas
 
 @app.route("/api/estadisticas", methods=["GET"])
 def estadisticas():
@@ -534,9 +530,7 @@ def estadisticas():
         }), 500
 
 
-# =====================================
-# INICIAR SERVIDOR
-# =====================================
+# Iniciar servidor
 
 if __name__ == "__main__":
 
